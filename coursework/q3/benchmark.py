@@ -65,6 +65,15 @@ for start, end in (
     print("completed", start, flush=True)
 r = pd.concat(rows, ignore_index=True)
 r["Pair"] = (r.T3 + r.T5) / 2
+if not public:
+    pair = r[["fold", "site", "case_id", "time", "truth_mw", "Pair"]].rename(
+        columns={"Pair": "prediction_mw"}
+    )
+    assert len(pair) == 243 * 3 * 96
+    assert not pair.duplicated(["site", "time"]).any()
+    assert pair.groupby(["fold", "site", "case_id"]).size().eq(96).all()
+    assert np.isfinite(pair[["truth_mw", "prediction_mw"]]).all().all()
+    pair.sort_values(["site", "time"]).to_csv(out / "rolling_Pair.csv", index=False)
 keys = ["Pair", "Naive", "Ridge", "T0", "T1", "T2", "T3", "T4", "T5", "T6"]
 for k in keys:
     r[k + "_err"] = 100 * (r[k] - r.truth_mw).abs() / r.capacity

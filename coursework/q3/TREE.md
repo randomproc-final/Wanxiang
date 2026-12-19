@@ -21,3 +21,9 @@ mw = tree_model.predict(trees, history, forecast)
 - 训练按站排序，每天须从零时开始有完整的 96 行，场站 A、B、C。预测按时间顺序输入同一场站 672 行历史与 96 行预报。返回 96 个 MW 数值。
 - results/tree/Pair.csv 按 site、case_id、time 对齐，case_id 采用学生包 A01 至 C04。逐点真值和预测均为 MW。public_days.csv 和 rolling_days.csv 含逐样本归一化误差及配对差值，负差代表改善。rolling.csv 的折名表示第一次预测日期。paired.csv 区间单位为百分点。
 - 选型根据四折滚动结果，公开 12 个样本仅作固定复核。若需对接融合，使用各折独立 fit 后的预测，禁止用全量训练模型生成历史折预测。所有模型表和失败案例见 [实验分稿](../docs/bao/tree.md)。
+
+## 四折融合交接
+
+在本目录运行 `python benchmark.py /路径/train.csv`，生成 `results/tree/rolling_Pair.csv`。每折独立训练，预测为 T3 和 T5 的等权平均。按场站、时间排序，共 69,984 行。融合选权使用这份表，12 月的 `Pair.csv` 仅供固定复核。
+
+读取两张表时指定 `dtype={"fold": str}` 保留前导零。用 `fold, site, case_id, time` 一对一合并，确认合并后仍有 69,984 行且两侧 truth_mw 完全相同。预测列 prediction_mw 单位为 MW。折号为 0401、0601、0801、1001，样本编号形如 A0401。
