@@ -1,0 +1,29 @@
+{
+  "version": "V4",
+  "baseline": "V3",
+  "primary": "rolling nMAE and direct low/high changes defined by V3 proxy labels",
+  "dev": [
+    "0401",
+    "0601",
+    "0801"
+  ],
+  "recheck": [
+    "1001",
+    "public"
+  ],
+  "note": "Prior iterations inspected all windows. Candidate locked after retesting early windows. C0902 known development example. No blind scores.",
+  "params": {
+    "power": 1.18,
+    "thermal_offset": 0.57,
+    "thermal_range": 3.0,
+    "clip": 0.002,
+    "days": 7,
+    "mix_history": 0.5,
+    "switch_penalty": 0.5,
+    "curve_blend": 0.8
+  },
+  "sha256_text": {
+    "v4/solution.py": "fb76717685bce8be5348bf2d1082dbe176ba4d36490142bc0263e358682ac1ad",
+    "v3/solution.py": "cc61a31b2f78bf39b180ff9f136dbb110c7335908c16d6f13f74964049b3d6bf"
+  }
+}
