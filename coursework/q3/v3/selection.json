@@ -1,0 +1,31 @@
+{
+  "version": "V3",
+  "development": [
+    "0401",
+    "0601",
+    "0801"
+  ],
+  "recheck": [
+    "1001",
+    "public"
+  ],
+  "selection": "4F301C7D7A8940A30EEC519325C2025068177DEE4DA51C8972C08AC0D39F5DC9",
+  "main_metric": "nMAE_all_points",
+  "secondary": [
+    "switched",
+    "stay",
+    "low_high_jump",
+    "top_10pct_daily_loss",
+    "Brier_switch"
+  ],
+  "baseline": "V2",
+  "rule": "alpha = 1 - conflict * reliability",
+  "kernel": [
+    0.04,
+    0.008,
+    0.0032
+  ],
+  "pseudocount": 1,
+  "nearest_limit": 3,
+  "assurance": "Model selected on three early folds only. V2 already evaluated on later days. Descriptive rechecks; no blind scores."
+}
