@@ -1,4 +1,6 @@
-# 第 16 组实验整合稿
+# 第 16 组 · 随机过程期末作业
+
+[实验报告（PDF）](第16组_实验报告.pdf) · [课堂汇报（PPTX）](第16组_课堂汇报.pptx) · [第三题正式程序](offline/) · [完整提交说明](../../提交说明.md)
 
 小组组织为 [randomproc-final](https://github.com/randomproc-final)，项目为 [Wanxiang Fork](https://github.com/randomproc-final/Wanxiang)。上游复现基准为 `065315c`。
 
@@ -42,13 +44,13 @@
 | V3 | 2.5786% | 1.5792% |
 | V4 | 2.4261% | 1.2521% |
 
-V4 联合分析温度和辐照预报曲线，并用七天观测判断后续天气是否偏离近期背景。去掉七天演化后，四折 nMAE 为 2.4382%，较 V4 高 0.0120 个百分点。整体改善主要来自次日预报曲线。30 个强弱光直接互跳站日中，一个案例贡献了 94.8% 的净改善，历史演化对互跳的作用仍需更多样本验证。教师盲测成绩待评。
+V4 联合分析温度和辐照预报曲线，并用七天观测判断后续天气是否偏离近期背景。关闭七天偏离修正后，四折 nMAE 为 2.4382%，较 V4 高 0.0120 个百分点。整体改善主要来自次日预报曲线。30 个强弱光直接互跳站日中，一个案例贡献了 94.8% 的净改善，历史演化对互跳的作用仍需更多样本验证。教师盲测成绩待评。
 
 [树模型对照](../docs/bao/tree.md) · [时序编码对照](../docs/tong/sequence.md) · [融合评测](../docs/zhang/fusion.md) · [V4 设计、消融与案例](../docs/zhang/iteration_v4.md) · [参考文献](../docs/zhang/literature.md)
 
 ## 离线运行
 
-将教师学生包里的 `train.csv` 放入 `offline/`。在该目录安装依赖并运行原版驱动。
+请使用本目录下的 V4 程序，保留原版 `run.py`、`solution.py` 与 `v3/` 子目录。将教师学生包里的 `train.csv` 放入 `offline/`。在该目录安装依赖并运行原版驱动。
 
 ```bash
 python -m pip install -r requirements.txt

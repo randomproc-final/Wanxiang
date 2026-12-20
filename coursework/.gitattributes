@@ -1,0 +1,3 @@
+# Preserve the original course driver and a portable Bash entry point.
+final/offline/run.py text eol=lf
+q1/reproduce.sh text eol=lf
