@@ -27,3 +27,7 @@ mw = tree_model.predict(trees, history, forecast)
 在本目录运行 `python benchmark.py /路径/train.csv`，生成 `results/tree/rolling_Pair.csv`。每折独立训练，预测为 T3 和 T5 的等权平均。按场站、时间排序，共 69,984 行。融合选权使用这份表，12 月的 `Pair.csv` 仅供固定复核。
 
 读取两张表时指定 `dtype={"fold": str}` 保留前导零。用 `fold, site, case_id, time` 一对一合并，确认合并后仍有 69,984 行且两侧 truth_mw 完全相同。预测列 prediction_mw 单位为 MW。折号为 0401、0601、0801、1001，样本编号形如 A0401。
+
+## 独立复跑记录
+
+报告和课堂汇报采用同一组存档预测。使用 Python 3.12.13、NumPy 2.2.6、pandas 2.3.3 和 scikit-learn 1.7.2 在 Windows 上独立复跑，Pair 的四折 nMAE 为 2.9423%，存档为 2.9430%。T2 复跑为 3.0507%，存档为 3.0486%，T3 均为 2.9791%。两次实验中加入历史特征后误差均下降。Pair 的公开验证结果均为 1.8197%。

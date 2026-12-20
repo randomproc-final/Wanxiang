@@ -1,3 +1,5 @@
+> **第 16 组 · 随机过程期末作业**　[提交说明](提交说明.md) ｜ [实验报告](coursework/final/第16组_实验报告.pdf) ｜ [课堂汇报](coursework/final/第16组_课堂汇报.pptx) ｜ [离线评测](coursework/final/offline/)
+
 [中文](README.md) | [English](README.en.md)
 
 <div align="center">
