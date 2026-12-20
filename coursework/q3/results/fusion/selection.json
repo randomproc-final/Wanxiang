@@ -1,0 +1,14 @@
+{
+  "selected": "Markov",
+  "evidence": "Four development folds. No public scores used for calibrating this model. Retain the simpler predictor when paired differences are small and uncertain.",
+  "sha256": {
+    "solution.py": "b536b1ded569c1b30fb069ea34d24b6b1950892111bfd118ae524a59e67efd85",
+    "state_model.py": "58cfb6eea4ad03c5fc15106dc19ae536f681a467b686ae4874000d4bb253ce5b",
+    "ensemble.py": "7e920e710d55a77766db109adae2dea6b470bd47d143c6c8d07d4084d18ebf0e"
+  },
+  "sha256_lf": {
+    "solution.py": "94072f182c752d67651c2b42c2562886c58a585f37aa946e1edb834f4faaadbd",
+    "state_model.py": "2ec1e870a4c13a0631cc579a942c6d82a8abbe2fe30ffea6a52b25a88e44cb29",
+    "ensemble.py": "39e824c0b1af316a7e0785f231c9cea440ba91b4ef3d07d7bc4ec564c91cc24c"
+  }
+}
