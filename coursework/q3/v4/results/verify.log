@@ -1,0 +1,14 @@
+Python 3.11.15 numpy 2.4.4 pandas 3.0.2
+PASS 12 cases, 1152 points, reverse order, repeatability, immutable model, zero GHI
+Original driver and solution:
+SeasonalNaive validation nMAE = 2.4727%
+solution validation nMAE = 1.8383%
+Original driver and selected solution:
+SeasonalNaive validation nMAE = 2.4727%
+solution validation nMAE = 1.2521%
+PASS file-mode interface, full training, input order, driver SHA256
+PASS V3/V4 source digests
+PASS forbidden columns ignored, unsupported curve reverts to V3
+PASS 741 original V3 daily scores and direct-jump labels
+PASS conflict duration and permutation invariance for unchanged histories
+PASS 19 methods, 84096 points, no-overlap, weekly exposure, direct transitions and stress checks
