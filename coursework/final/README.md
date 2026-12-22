@@ -58,3 +58,9 @@ python run.py
 ```
 
 [完整复现指南](../q3/v4/README.md)
+
+## 扩展报告和 7 分钟汇报
+
+- `report.tex` 汇集三题实验、随机过程理论、V1 至 V4 演进、全部 V4 消融和失败诊断。在本目录运行两次 `xelatex report.tex`。需安装中文字体 Hiragino Sans GB。图表使用上级课程目录中的相对路径。
+- `第16组_实验报告.pdf` 为编译版。`第16组_课堂汇报.pptx` 含 9 页主讲与 6 页答辩备用页，主讲共 410 秒。
+- 从仓库根目录运行 `python coursework/analysis/autocorrelation.py /path/to/train.csv coursework/analysis`，可复算训练期自相关图与数值。
