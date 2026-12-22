@@ -1,7 +1,15 @@
 % !TeX program = xelatex
 % UTF-8. Compile twice with XeLaTeX. The figures below are embedded as vector plots.
-\documentclass[UTF8,a4paper,zihao=5,scheme=chinese]{ctexart}
+\documentclass[UTF8,a4paper,zihao=5,scheme=chinese,fontset=none]{ctexart}
 \usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm,footskip=11mm]{geometry}
+\setCJKmainfont{Hiragino Sans GB}
+\setCJKsansfont{Hiragino Sans GB}
+\setCJKmonofont{Hiragino Sans GB}
+\usepackage{longtable,calc,fancyvrb,xurl}
+\newcounter{none}
+\makeatletter\def\ext@none{lot}\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}
 \usepackage{amsmath,amssymb,array,booktabs,tabularx,graphicx,tikz,caption}
 \usepackage[unicode,colorlinks=true]{hyperref}
 \definecolor{ink}{HTML}{152B3C}
@@ -15,7 +23,7 @@
 \hypersetup{pdftitle={光伏功率滚动预测与天气状态分析},pdfsubject={随机过程期末实验报告 · 第16组},pdfauthor={包欣阳、佟宇璇、章涵越},linkcolor=navy,citecolor=teal,urlcolor=blue,bookmarksnumbered=true}
 \urlstyle{same}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
-\IfFontExistsTF{Microsoft YaHei}{\newCJKfontfamily\heading{Microsoft YaHei}}{\newcommand{\heading}{\heiti}}
+\newCJKfontfamily\heading{Hiragino Sans GB}
 \newcommand{\face}{\heading\sffamily\bfseries}
 \newcommand{\tone}[1]{{\color{teal}\bfseries #1}}
 \newcommand{\lead}[1]{{\color{navy}\face #1}}
@@ -26,7 +34,7 @@
 \makeatletter
 \def\ps@report{%
 \def\@oddhead{\vbox{\hbox to\textwidth{\fontsize{9.2}{12}\selectfont\color{muted}\heading 同济大学\enspace / \enspace 随机过程期末实验报告\hfill\color{teal}\chaptertag}\vskip5pt{\color{navy}\hrule height .7pt}}}%
-\def\@oddfoot{\vbox{{\color{linegrey}\hrule height .6pt}\vskip5pt\hbox to\textwidth{\fontsize{9}{11}\selectfont\color{muted}\heading 第 16 组\enspace · \enspace 光伏功率滚动预测与天气状态分析\hfill\color{navy}\sffamily\bfseries 0\thepage\quad/\quad07}}}%
+\def\@oddfoot{\vbox{{\color{linegrey}\hrule height .6pt}\vskip5pt\hbox to\textwidth{\fontsize{9}{11}\selectfont\color{muted}\heading 第 16 组\enspace · \enspace 光伏功率滚动预测与天气状态分析\hfill\color{navy}\sffamily\bfseries \thepage}}}%
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{report}
@@ -102,6 +110,7 @@ subsection={format=\color{navy}\face\fontsize{12}{17}\selectfont,number=\thesect
 \noindent\lead{GitHub 组织}\quad \href{https://github.com/randomproc-final}{randomproc-final}\hfill
 \lead{Fork 仓库}\quad\url{https://github.com/randomproc-final/Wanxiang}\par}
 \renewcommand{\arraystretch}{1.13}
+\clearpage\tableofcontents
 \nextsheet{第一题\quad 工作流复现}
 \section{真实场站的滚动预测与模型选择}
 本文采用明月·万象项目的路线 B（Agentic Workflow），在 PVOD 的 \texttt{station00.csv} 上复现滚动预测\citen{1}\citen{2}。 对原始记录排序、去重并保留最后一个采样缺口后的连续区间，共得 15,802 个时点。
@@ -452,11 +461,1737 @@ A 站 9 月 6 日则呈现相反情形。预报指向弱光，实际仍为强光
 \begingroup
 \fontsize{9.25}{12.4}\selectfont
 \setlength{\parskip}{2.5pt}
-\reference{1}{明月·万象项目组. \href{https://github.com/SLAI-wanxiang-automl/Wanxiang/tree/065315cc5542dcdc6963332a47c5f21e691dbae8}{Wanxiang: Energy Expert, Agentic Workflow}. GitHub, 版本 \texttt{065315c}.}{}
+\reference{1}{明月·万象项目组. \href{https://github.com/SLAI-wanxiang-automl/Wanxiang/tree/065315c}{Wanxiang: Energy Expert, Agentic Workflow}. GitHub, 版本 \texttt{065315c}.}{}
 \reference{2}{Yao T, Wang J, Wu H, Zhang P, Li S, Wang Y, Chi X, Shi M. \src{10.1016/j.solener.2021.09.050}{A photovoltaic power output dataset: Multi-source photovoltaic power output dataset with Python toolkit}.}{ \textit{Solar Energy}, 2021, 230: 122--130.}
 \reference{3}{Hyndman R J, Athanasopoulos G. \href{https://otexts.com/fpp3/tscv.html}{\textit{Forecasting: Principles and Practice}}. 3rd ed. OTexts, 2021, \S\,5.10.}{}
 \reference{4}{《随机过程期末作业》及 Wanxiang PV 学生包. 同济大学《随机过程》课程资料, 2026.}{}
 \reference{5}{Wang X, Hyndman R J, Li F, Kang Y. \src{10.1016/j.ijforecast.2022.11.005}{Forecast combinations: An over 50-year review}.}{ \textit{International Journal of Forecasting}, 2023, 39(4): 1518--1547.}
 \reference{6}{Munkhammar J, van der Meer D, Widén J. \src{10.1016/j.solener.2019.04.014}{Probabilistic forecasting of high-resolution clear-sky index time-series using a Markov-chain mixture distribution model}.}{ \textit{Solar Energy}, 2019, 184: 688--695.}
 \endgroup
+
+\nextsheet{随机过程基础}
+\section{随机过程与预测决策}
+令 $P_{i,t}$ 为场站 $i$ 在时刻 $t$ 的功率。对于带有日周期的序列，经验协方差同时包含日内均值差异和随机波动。设 $q(t)$ 为十五分钟的日内位置，$\mu_{i,q}$ 为训练样本中对应位置的平均功率，则可对去日内均值后的 $X_{i,t}=P_{i,t}-\mu_{i,q(t)}$ 计算样本自相关。原始序列在滞后 96 的相关性体现周期重复，残差相关性可用于检查周期项之外的持续性。跨季节推断还应考虑日照长度变化，日内去均值本身不足以保证平稳。
+\subsection{三站功率的样本自相关}
+在 2025 年 1 月至 11 月 29 日的连续训练记录中，A、B、C 站原功率在滞后 96 点处的样本相关分别为 0.902、0.871、0.851。去除同站各时刻的训练均值后，分别降至 0.558、0.582、0.525。周期性解释了部分相关，去均值后的持续性也可能包含季节漂移。该结果为昨日同刻基线与历史对照提供描述性依据。
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{../analysis/acf.pdf}
+\caption{原功率与扣除日内均值后的样本自相关。滞后 96 点对应一天。}
+\end{figure}
+\subsection{状态转移与可用信息}
+在一阶隐马尔可夫模型中，隐藏状态转移满足 $\Pr(S_{d+1}=j\mid S_{1:d})=p_{S_d j}$。给定状态，观测分布描述短时波动如何出现。学生数据没有真状态标签，报告中的经验转移表来自辐照曲线产生的代理分类。转移矩阵由训练期估计，预测时可依据历史观测和次日预报更新状态判断。代理状态持续时间及分类误差均会影响转移频率的解释。
+\subsection{绝对损失下的预测}
+给定预测时可得的信息 $\mathcal F$，条件风险 $R(a)=\mathrm E[|Y-a|\mid\mathcal F]$ 的次梯度包含零当且仅当
+\[
+\Pr(Y<a\mid\mathcal F)\leq\tfrac12\leq\Pr(Y\leq a\mid\mathcal F).
+\]
+因此任一条件中位数都能最小化该风险。混合分布的中位数由混合累积分布确定，通常无法通过各分量中位数的加权平均求得。对于装机容量固定的场站，除以容量只改变损失的比例。等权汇总三站使模型比较强调各场站的相对误差。
+\subsection{实验比较的解释}
+滚动预测中的相邻日期共享历史输入，三站也可能出现同期误差。逐点独立抽样会忽略这种相关性。分块配对比较保留同日跨站对应关系以及块内的顺序，用于量化观测时段内的波动。开发阶段反复比较方案会带来选择偏差，因此第四折和公开验证的结果应结合试验历史解读。
+
+
+\nextsheet{实验方法与证据}
+\section{真实场站工作流及复现细节}\label{ux771fux5b9eux573aux7ad9ux5de5ux4f5cux6d41ux53caux590dux73b0ux7ec6ux8282}
+
+包欣阳负责复现及三模型预测。项目为 \href{https://github.com/randomproc-final/Wanxiang}{randomproc-final/Wanxiang}，上游版本 065315c。运行平台为 macOS arm64、Python 3.12.13、NumPy 2.2.6、pandas 2.3.3、scikit-learn 1.7.2、MLForecast 1.1.0。完整锁定版本见 coursework/requirements.txt。
+
+\subsection{从原始数据到预测}\label{ux4eceux539fux59cbux6570ux636eux5230ux9884ux6d4b}
+
+从仓库根目录运行 bash coursework/q1/reproduce.sh。脚本用 seeded.py 设置 Python、NumPy 随机种子 42 后调用上游 examples/pvod\_models\_pipeline.py，MLForecast 内部 TPE 种子为 0。第一轮指定 SeasonalNaive、AutoRidge 和 --top-k 2，第二轮加入 AutoRandomForest 并设 --top-k 3。两轮 h、step、season-length 均为 96，context 为 672，num-samples 为 3。
+
+上游 load\_station 按时间排序、去重，截取最后一次断点以后的连续记录，不插值。得到 15,802 个 15 分钟时点，从 2018-12-31 01:30 开始。按顺序约 60\% / 20\% / 20\% 划分。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阶段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+首时刻
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+末时刻
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+训练 & 2018-12-31 01:30 & 2019-04-08 19:30 & 内部 91 个滚动窗口选参数 \\
+验证 & 2019-04-08 19:45 & 2019-05-11 17:30 & 按 MAE 选择模型 \\
+测试 & 2019-05-11 17:45 & 2019-06-13 15:45 & 仅作最终比较 \\
+\end{longtable}\endgroup
+}
+
+各阶段只计算完整窗口，验证与测试分别有 32 个起点、3,072 个计分点。每次预测未来 96 步，向前推进 96 步后才接收新观测。框架区分历史实测 lmd 与可预知 nwp，本次三个适配器仅使用功率历史。昨日同刻按 96 步回看。AutoRidge 训练内滚动重拟合，三次搜索中一次得到非有限目标，其余两次择优，最佳内部 MAE 0.21367，滞后 96，alpha 4.56205，无截距。确定配置后各评测阶段采用冻结策略，预测起点随时间向前移动。context 是上下文参数，拟合可以使用截至训练边界的完整历史。
+
+\subsection{结果}\label{ux7ed3ux679c}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+验证排名
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+模型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+验证 MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+验证 RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+测试 MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+测试 RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+测试平均 MASE
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & AutoRidge & 0.49929 & 0.96138 & 0.35036 & 0.69726 & 1.17895 \\
+2 & SeasonalNaive & 0.50817 & 1.03185 & 0.37272 & 0.77582 & 1.25761 \\
+3 & AutoRandom-\allowbreak Forest & 0.51713 & 1.03177 & 0.38511 & 0.77616 & 1.29922 \\
+\end{longtable}\endgroup
+}
+
+第一题两种方法均进入测试，验证首名 AutoRidge 测试 MAE 相对下降 6.0\%，RMSE 相对下降 10.1\%。数值取自 run2/validation\_scores.csv 和 run2/test\_comparison\_scores.csv，后者还含两种集成，未将它们计入单模型排名。run3 保留相同划分和滚动规则。为控制复跑成本，新增森林通过 AutoRandomForest 的 config 参数固定 64 棵树、平方误差、种子 42，搜索深度、最小分裂样本数和特征比例，另由上游搜索变换与滞后。最佳深度 7，最小分裂样本 72，特征比例约 0.8014。该结果只代表这组搜索预算。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={测试窗口功率曲线}]{../q1/window.png}
+\caption{测试窗口功率曲线}
+\end{figure}
+
+按 AutoRidge 窗口 MAE 从小到大取第 16 个，起点 2019-05-25 17:30，窗口 MAE 为 0.33866。两种方法都捕捉到日周期，但在 05:45 前后实测功率多次快速下探，两条预测曲线仍处于较高水平。历史功率能提示发电时段，难以独自判断次日短时波动。第二题可结合辐照度检验此解释。
+
+来源为明月·万象 \href{https://github.com/SLAI-wanxiang-automl/Wanxiang/tree/065315c/packages/energy-expert}{energy-expert} 的 station00.csv、examples/pvod\_models\_pipeline.py 与 eneygyexpert/pipeline.py。本组新增启动脚本、第三模型搜索配置、时间对齐检查与绘图。
+
+\nextsheet{实验方法与证据}
+\section{天气场景比较与逐窗误差}\label{ux5929ux6c14ux573aux666fux6bd4ux8f83ux4e0eux9010ux7a97ux8befux5dee}
+
+佟宇璇负责场景划分、误差计算与案例分析。三种方法的逐点预测沿用包欣阳的路线 B 实验。
+
+\subsection{场景划分}\label{ux573aux666fux5212ux5206}
+
+第一题中，AutoRidge 的测试 MAE 比 SeasonalNaive 低约 6\%。如果相邻两天的日照条件很接近，直接沿用前一天同刻的功率是否也能取得较好的结果？
+
+我们在 PVOD 的 station00 上加入 AutoRandomForest，保持第一题的数据划分、预测长度和步长不变。三种方法均只使用功率历史。每次预测未来 96 个时点，相邻两次起报间隔 24 小时。测试集共有 32 个完整窗口，合计 3,072 个时点。各窗口从原表时间 17:45 延续至次日 17:30，因此按预测起点划分，保留完整的跨日曲线。
+
+记 \(G_t\) 为时点 \(t\) 的实测总辐照度。对起报时刻 \(o\)，计算两条相隔 24 小时的辐照度曲线之间的平均绝对差
+
+\[
+D_o=\frac{1}{96}\sum_{h=1}^{96}|G_{o+h}-G_{o+h-96}|.
+\]
+
+从训练段末端向前取 98 个完整的 96 点区间，得到 97 个相邻区间的差值。取中位数 40.3542 作为阈值，可减小少数极端变化对分界的影响。将 \(D_o\) 不超过阈值的窗口归为相对稳定组，其余归为变化较大组。这里的稳定指两条曲线相似，即使两天辐照度都很低，也可能归入稳定组。预测时还不知道当天的实测辐照度，因此该分组仅用于事后分析。
+
+\subsection{分场景误差}\label{ux5206ux573aux666fux8befux5dee}
+
+每组保留全部时点及原始预测值。MAE 为组内所有绝对误差的均值，RMSE 为组内所有平方误差的均值开平方。两项指标均沿用原表功率单位。最后一列统计逐个窗口比较时，各方法取得最低 MAE 的次数。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrlrrr@{}}
+\toprule\noalign{}
+场景 & 窗口数 & 点数 & 方法 & MAE & RMSE & 窗口胜出次数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+相对稳定 & 10 & 960 & SeasonalNaive & \textbf{0.1465} & 0.3288 & 7 \\
+相对稳定 & 10 & 960 & AutoRidge & 0.1827 & 0.3659 & 3 \\
+相对稳定 & 10 & 960 & AutoRandomForest & 0.1566 & \textbf{0.3280} & 0 \\
+变化较大 & 22 & 2,112 & SeasonalNaive & 0.4755 & 0.9090 & 7 \\
+变化较大 & 22 & 2,112 & AutoRidge & \textbf{0.4266} & \textbf{0.8039} & 15 \\
+变化较大 & 22 & 2,112 & AutoRandomForest & 0.4890 & 0.9096 & 0 \\
+\end{longtable}\endgroup
+}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={两种场景下的三模型误差}]{../q2/scenario_comparison.png}
+\caption{两种场景下的三模型误差}
+\end{figure}
+
+相对稳定时，SeasonalNaive 在 10 个窗口中有 7 个取得最低 MAE。前一日同刻功率保留了发电曲线的日周期和局部起伏，在两天日照条件接近时具有较好的参考价值。AutoRandomForest 的 RMSE 略低，但与 SeasonalNaive 仅相差约 0.00085。
+
+辐照度变化较大时，三种方法的误差均上升。AutoRidge 在 22 个窗口中有 15 个取得最低 MAE，组内 MAE 和 RMSE 较 SeasonalNaive 分别降低约 10.3\% 和 11.6\%。这组窗口占测试集的 68.75\%，解释了为什么 AutoRidge 虽然在稳定组落后，整体 MAE 仍然最低。
+
+为检查分界选取的影响，我们另用训练差值的第 25 和第 75 百分位数划分场景。阈值分别为 22.5833 和 58.7500，稳定组分别有 6 和 13 个窗口。两次比较中，稳定组的最低 MAE 均来自 SeasonalNaive，变化较大组的最低 MAE 均来自 AutoRidge。采用第 75 百分位数时，稳定组 SeasonalNaive 的 RMSE 为 0.3487，略低于随机森林的 0.3490。因此，这批数据不足以说明随机森林在稳定条件下有持续的 RMSE 优势。
+
+\subsection{典型案例：前一天的低谷被带到了次日}\label{ux5178ux578bux6848ux4f8bux524dux4e00ux5929ux7684ux4f4eux8c37ux88abux5e26ux5230ux4e86ux6b21ux65e5}
+
+先分别计算三种方法在每个窗口的 MAE，再按三者的算术平均值从高到低排序。平均值最高的窗口从 2019 年 5 月 12 日 17:45 至 5 月 13 日 17:30，\(D_o=197.7813\)。该窗口中，SeasonalNaive、AutoRidge 和 AutoRandomForest 的 MAE 分别为 0.8485、0.5233 和 0.8681。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={同一预测窗口的功率与辐照度对照}]{../q2/error_case.png}
+\caption{同一预测窗口的功率与辐照度对照}
+\end{figure}
+
+5 月 13 日 00:00 至 07:00 的 29 个时点，三种方法全部低估了功率。这段时间只占窗口的约 30\%，却分别贡献了三种方法绝对误差总量的 88.6\%、85.8\% 和 87.3\%。
+
+图中虚线标出的 05:30 是两天辐照度差距最大的时刻。前一天同刻的辐照度仅为 43，当天达到 986，实测功率从前一天的 0.2461 升至 4.4121。SeasonalNaive 直接沿用了 0.2461，随机森林预测为 0.2241，曲线也保留了前一天的低谷。AutoRidge 预测为 1.9626，低估程度较轻，仍未跟上实际功率的上升。
+
+这个窗口中，昨日功率能够提示发电时段，却难以反映次日辐照度的显著回升。仅凭曲线无法确定前一天低谷的具体气象成因。第三题将在有次日气象预报的模拟场站上进一步检验，已知预报后，过去七天的观测还能提供多少额外信息。
+
+数据与方法来源为\href{https://github.com/SLAI-wanxiang-automl/Wanxiang/tree/065315c/packages/energy-expert}{明月·万象路线 B} 的 station00.csv 和组内三模型实验（提交 272321e）。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q2/README.md}{分析脚本、逐窗结果与阈值对照}随本节提交。
+
+\nextsheet{实验方法与证据}
+\section{历史特征与双尺度树模型}\label{ux5386ux53f2ux7279ux5f81ux4e0eux53ccux5c3aux5ea6ux6811ux6a21ux578b}
+
+\textbf{包欣阳 · 数据检查、特征工程与树模型实验分稿}
+
+日内光伏曲线有强烈的昼夜周期，逐点辐照度相同的两个时刻可能分别处在稳定晴天和云层快速变化的一天。学生包说明天气隐状态按日演化。我们假设，当次日预报无法完全描述天气状态时，近期功率与气象预报偏差仍提供增量信息。为分离两类信息，分别在只有逐点预报和已知整日曲线两种条件下增删历史特征。
+
+\subsection{数据与时间顺序}\label{ux6570ux636eux4e0eux65f6ux95f4ux987aux5e8f}
+
+A、B、C 站容量依次为 8、15、25 MW。每站 35,040 行，全年每 15 分钟一条，无缺失、重复或间断。实测功率最小值均为零，最大值分别为 5.83674、12.07517、19.19269 MW。按本站容量归一化，三站共用模型。训练样本取同站连续八天，前七天构造历史特征，第八天只读取预报与日历，实测功率只作标签。
+
+以 4 月 1 日、6 月 1 日、8 月 1 日、10 月 1 日为预测起点，每折用年初到起点前一天的记录拟合一次，依次逐日预测至下一折前一天，末折截至 11 月 29 日。每日允许读回已发生的七天，不更新参数。共 243 天、729 个场站日、69,984 个预测点。先计算每站全天 MAE 除以容量，再三站等权平均，夜间保留。预留 11 月 30 日起的 32 天用于原版驱动验证。
+
+\subsection{两种误差尺度}\label{ux4e24ux79cdux8befux5deeux5c3aux5ea6}
+
+以 g 表示次日预报辐照度，先用 0.82g/1000 近似归一化功率。0.82 是固定工程系数。所有树均用绝对误差训练直方图梯度提升回归，100 轮、学习率 0.07、最多 12 个叶节点、每叶至少 100 个样本、L2 系数 1。只拟合 g 为正的时点，其他时点置零。输出截断到容量范围。若实际场站有非零夜间噪声或白天辐照度漏报，这条规则可能失效。
+
+用当天正辐照度预报点数 L 近似日长，从首个正值起将日内位置映射到 {[}0,1{]}，取正弦半波，振幅为 800 + 20(L−48)。所得 E 是本组为模拟数据设计的日照近似，常数参考训练期日长和峰值范围。用整日预报总量除以 E 的总量表示相对强度，用二阶差分绝对值之和除以同一分母描述曲线起伏。九点居中均值只平滑已知的次日预报。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+特征或对照
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+滚动 nMAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+公开 nMAE
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+昨日同刻 & 学生包基线 & 4.7362\% & 2.4727\% \\
+岭回归 & 学生包原式逐站拟合 & 3.4221\% & 1.8383\% \\
+T0 & 站点、时刻、辐照度与温度预报 & 3.2305\% & 2.0840\% \\
+T1 & T0 加昨日功率、七天同刻均值和标准差、昨日与七天辐照度偏差 & 3.1104\% & 1.8257\% \\
+T2 & T0 加日照近似、相对强度、曲线起伏、局部均值及温差等 & 3.0486\% & 1.7878\% \\
+T3 & T2 加 T1 历史项、日均预报偏差和昨日峰值 & 2.9791\% & 1.8185\% \\
+T4 & T2 加历史辐照总量、起伏、强度差与局部相对量 & 2.9902\% & 1.9010\% \\
+T5 & 按日照尺度拟合相对残差，含历史状态与同刻历史 & 2.9834\% & 1.8302\% \\
+T6 & 移除 T5 的历史输入 & 3.0132\% & 1.7570\% \\
+Pair & T3 与 T5 预测等权平均 & \textbf{2.9430\%} & \textbf{1.8197\%} \\
+\end{longtable}\endgroup
+}
+
+T3 直接预测归一化功率残差。T5 将同一残差除以 s=(E+40)/1000，以 s 加权训练，预测再乘回 s。正偏置避免日出日落附近分母太小。由于 s 为正，加权绝对误差在代数上等于原尺度绝对误差。这改变了树在不同季节共享叶节点时拟合的目标尺度。T3 和 T5 也使用了不同特征，因此两者差异不能单独归因于缩放。T5 对 T6 才是固定尺度下的历史消融。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={四折滚动误差}]{../q3/results/tree/folds.png}
+\caption{四折滚动误差}
+\end{figure}
+
+\subsection{配对证据与失败案例}\label{ux914dux5bf9ux8bc1ux636eux4e0eux5931ux8d25ux6848ux4f8b}
+
+按日期将三站误差差值取平均，保留同日相关性，再以连续 7 天为块循环抽样 5,000 次。T1 比 T0 平均低 0.1202 个百分点，95\% 分位区间为 {[}−0.1905, −0.0543{]}。T3 比 T2 低 0.0695 个百分点，区间 {[}−0.1184, −0.0192{]}。T5 相对 T6 的区间跨零。历史在两组对照中提供增益，但并非对所有特征和季节都稳定。14 和 28 天块长的敏感性分析见 paired.csv。
+
+组合在四折的 nMAE 依次为 3.6521\%、3.4741\%、2.2797\%、2.3567\%。对比岭回归，243 天中 182 天改善，平均下降 0.4790 个百分点，相对下降约 14\%。这些折也用于开发和选型，区间是探索性结果，不能作为独立盲测保证。
+
+模型在提交 d85b174 锁定后用原版驱动复核。公开验证只含 12 个场站日，组合仅比岭回归低 0.0186 个百分点，且 A、C 两站落后。公开表现最好的 T6 在滚动验证中输给组合，因此保留既定方案。12 月 15 日 C 站，组合日均预测 3.282 MW，实测 2.696 MW，岭回归预测 2.898 MW。组合 nMAE 为 2.344\%，岭回归为 1.024\%。此日组合整体偏高，历史校正可能放大预报偏差，仅凭该日无法识别真实天气隐状态。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={C 站失败案例}]{../q3/results/tree/C02.png}
+\caption{C 站失败案例}
+\end{figure}
+
+数据、日级隐状态设定、驱动与基线来自课程《随机过程期末作业》和 Wanxiang\_PV\_Student 学生包。特征组合、双尺度残差设计、程序和配对实验由本次作业实现，未使用外部数据。实现采用 scikit-learn 的 HistGradientBoostingRegressor。软件引用见 F. Pedregosa 等，Scikit-learn: Machine Learning in Python，2011，Journal of Machine Learning Research 12，2825--2830。
+
+\nextsheet{实验方法与证据}
+\section{循环网络的历史信息消融}\label{ux5faaux73afux7f51ux7edcux7684ux5386ux53f2ux4fe1ux606fux6d88ux878d}
+
+佟宇璇负责神经网络设计、历史编码消融和逐点评测。
+
+\subsection{研究假设与对照}\label{ux7814ux7a76ux5047ux8bbeux4e0eux5bf9ux7167}
+
+第二题中，当相邻两天的辐照度曲线差异较大时，沿用昨日功率容易出现较大偏差。第三题改用学生包的模拟场站，次日气象预报在起报时已经给出。按题设，天气隐状态逐日演变。如果近期观测能反映预报中没有体现的状态变化，保留七天的先后次序可能比只取均值更有用。
+
+我们先比较加入历史分支前后的误差，再考察同一批历史特征采用不同汇总方式时的差别。三个模型共用相同结构的预测层，分别训练。S0 的历史输入位置补零，S1 用单层 GRU 按时间顺序读取七个日向量，S2 对这七个向量逐维取均值。S1 与 S2 的差异还包括 GRU 的可学习参数，因此该对照反映两种编码方法的整体差别。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={历史分支与次日预报的组合方式}]{../q3/results/sequence/structure.png}
+\caption{历史分支与次日预报的组合方式}
+\end{figure}
+
+每站过去七天共有 672 个时点。考虑到题设中的天气状态按日变化，每天提取八项统计量，包括容量归一化功率的均值与峰值、实测辐照度与温度的均值、辐照度预报误差的均值与平均绝对值、温度预报误差的均值和辐照度相邻时点绝对差之和。预报误差取实测减预报。辐照度除以 1000，温度除以 30，辐照度总变差在此基础上再除以 5。每日汇总保留了日间差异，也会损失短时变化发生的具体时刻。
+
+每个预测时点使用八项特征，即预报辐照度与温度、时刻的正余弦、辐照度预报九点居中均值、全天均值、全天总变差和正辐照度时点占比。居中均值仅使用已发布的预报，边缘补零。将八维历史向量与上述特征拼接，送入层宽为 16、32、16、1 的全连接网络，两个隐藏层均使用 SiLU。96 个时点共享参数，一次输出全天结果。
+
+沿用组内树模型的辐照度近似。令 \(g\) 为除以 1000 的预报辐照度，\(f\) 为网络输出，正辐照度时的归一化功率预测为 \(0.82g+0.1f\)。固定系数 0.1 控制网络修正量的尺度。预报辐照度非正时输出零。推理时将归一化结果截断到 \([0,1]\)，乘以该站容量得到 MW。三站共用一套参数，训练以归一化功率的平均绝对误差为损失，采用 Adam，学习率 0.003，批大小 64 个场站日，训练 30 轮。主实验固定种子 42，同一折内各模型使用相同的样本打乱顺序。
+
+\subsection{结果与消融}\label{ux7ed3ux679cux4e0eux6d88ux878d}
+
+沿用树模型四折扩展窗口，共评测 243 天、729 个场站日。每折仅用起点前的数据训练，逐日预测时读取截至昨日的七天观测，折内不更新网络。分站计算含夜间的全天 MAE，除以装机容量后换算为百分数，再对三站取算术平均。公开复核仅使用学生包的 12 个样本。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+4--5 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+6--7 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+8--9 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+10 月至 11 月 29 日
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+滚动总体
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+公开复核
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+昨日同刻 & 5.2957\% & 5.6403\% & 4.0127\% & 3.9838\% & 4.7362\% & 2.4727\% \\
+学生包岭回归 & 4.0872\% & 3.9394\% & 2.8210\% & 2.8311\% & 3.4221\% & 1.8383\% \\
+S0 仅用预报与时刻 & 3.9732\% & 3.8625\% & 2.6936\% & 2.5340\% & 3.2688\% & 1.9768\% \\
+S1 GRU & \textbf{3.9420\%} & \textbf{3.7705\%} & 2.7138\% & 2.5569\% & \textbf{3.2486\%} & \textbf{1.8071\%} \\
+S2 七日均值 & 3.9636\% & 3.8647\% & \textbf{2.6801\%} & \textbf{2.5239\%} & 3.2611\% & 1.9791\% \\
+\end{longtable}\endgroup
+}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={四个时间段中 GRU 相对两个对照的误差差值}]{../q3/results/sequence/fold_delta.png}
+\caption{四个时间段中 GRU 相对两个对照的误差差值}
+\end{figure}
+
+S1 的滚动 nMAE 比岭回归低 0.1734 个百分点。与更接近的对照相比，S1 比 S0 低 0.0202 个百分点，比 S2 低 0.0125 个百分点。改善主要来自 6--7 月，后两折反而是 S2 最好。分站看，加入 GRU 后 B 站较 S0 下降 0.1066 个百分点，C 站上升 0.0505 个百分点。
+
+将同一天三个站点的误差差值取平均，S1 在 243 天中有 132 天优于 S0，129 天优于 S2。按连续七天为块循环重采样 5,000 次，S1 减 S0 的均值差 95\% 分位区间为 {[}−0.0743, 0.0365{]} 个百分点，S1 减 S2 为 {[}−0.0566, 0.0304{]}。两者都包含零；块长改成 14 天或 28 天后结论相同。该分析衡量本次预测在不同日期上的波动，未重新训练每个重采样样本。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+随机种子 & S0 & S1 & S2 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+42（主实验） & 3.2688\% & 3.2486\% & 3.2611\% \\
+7 & 3.2610\% & 3.1923\% & 3.2607\% \\
+2026 & 3.2662\% & 3.2005\% & 3.2578\% \\
+\end{longtable}\endgroup
+}
+
+三次独立初始化下，S1 的滚动总体误差均低于 S0、S2，但改善幅度会随初始化变化。保留原定种子 42 交接融合。现有结果对引入历史分支提供了有限支持，尚不足以断言 GRU 在各时段稳定优于七日均值。
+
+\subsection{公开样本中的反例}\label{ux516cux5f00ux6837ux672cux4e2dux7684ux53cdux4f8b}
+
+公开复核中，S1 的平均误差低于另外两种网络，但 A 站 12 月 7 日的日 nMAE 从 S0 的 3.2642\% 升至 3.6083\%。当天 11:15，辐照度预报为 281.55，实测为 598.17。真实功率为 4.0793 MW，S0 预测 2.1457 MW，S1 进一步降到 2.0544 MW。全天共用的历史向量在这个时点没有纠正辐照度预报的低估。公开复核仅覆盖四个日期，不能据此判断盲测表现。
+
+树模型 Pair 的滚动误差为 2.9430\%，低于 S1。是否保留神经网络参与融合，需要在相同滚动样本上检验其误差与树模型是否互补。
+
+\subsection{来源与贡献}\label{ux6765ux6e90ux4e0eux8d21ux732e}
+
+数据、按日变化的隐状态设定与两条基线来自课程学生包。时间划分、辐照度近似和配对统计参照组内包欣阳的树模型实验（6dfc7d4）。GRU 使用 PyTorch 的 torch.nn.GRU 实现。日特征、双分支预测结构、历史消融及训练评测代码由本组设计实现。详见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/SEQUENCE.md}{复现与交接说明}。
+
+\nextsheet{实验方法与证据}
+\section{天气状态与相似日预测}\label{ux5929ux6c14ux72b6ux6001ux4e0eux76f8ux4f3cux65e5ux9884ux6d4b}
+
+\textbf{第 16 组 · 章涵越负责模块 · 试点结果与报告分稿}
+
+\textbf{阶段结论}　选用按站估计状态转移、结合次日预报检索相似日的 \texttt{Markov} 作为离线候选。四折滚动 nMAE 为 \textbf{2.7367\%}，相对原版岭回归下降 \textbf{20.03\%}，相对组内树模型组合下降 \textbf{7.01\%}。将昨日状态换成本站长期频率，误差升至 \textbf{2.8293\%}。两者的 \textbf{0.0927 个百分点} 差值才是本设计下昨日状态带来的平均增益。公开 12 个样本的复核值为 \textbf{1.6331\%}。教师盲测尚未进行。
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/literature.md}{文献与方法出处} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/FUSION.md}{运行说明} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/summary.csv}{全部指标} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/days.csv}{逐场站日结果}
+
+\subsection{1. 研究动机与职责边界}\label{ux7814ux7a76ux52a8ux673aux4e0eux804cux8d23ux8fb9ux754c}
+
+比较两个可以被数据否定的假设。第一，昨日天气状态对次日仍有信息价值，即使已经获得了次日气象预报。第二，组内树模型与时序模型能够弥补彼此的预测误差，采用动态权重可进一步改善预测。
+
+包欣阳提供的 \texttt{Pair} 将 T3、T5 两种梯度提升树等权组合。佟宇璇提供的 \texttt{S1} 用 GRU 编码七天日统计量并结合次日预报预测。两组原始预测均按标识符和真值核对后使用。本部分负责统一计分、设计可解释的状态模型、比较融合、验证假设并分析失败原因。预报曲线日长近似来自组内树模型，另行设计了曲线形状、代理状态、转移估计、相似日权重和功率换算。文献 {[}1、2、6{]} 提供天气分型、相似日和归一化建模思路，具体计算规则见下文。参见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/literature.md}{文献表}。
+
+\subsection{2. 数据与时间边界}\label{ux6570ux636eux4e0eux65f6ux95f4ux8fb9ux754c}
+
+学生包 \texttt{train.csv} 有 105,120 行，场站 A、B、C 的容量分别为 8、15、25 MW。逐站校验全年完整的 15 分钟时间网格、容量唯一性、缺失值及有限性，全部通过。2025 年 1 月 1 日至 11 月 29 日内，预报辐照度为零而功率为正的记录在三站均为零。只在本模拟任务中采用该夜间约束。夜间照常计分。
+
+将每天 96 个辐照度相加并除以 4000，得到日辐照量（kWh/m²）。对连续两天分别计算 Pearson 相关系数。记误差为实测减预报。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+场站 & 实测日辐照量的一阶相关 & 日辐照量预报误差的一阶相关 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 0.699 & 0.023 \\
+B & 0.725 & 0.006 \\
+C & 0.612 & 0.027 \\
+\end{longtable}\endgroup
+}
+
+日照强弱具有延续性，日预报误差的线性延续性很弱。前者也含季节周期，因此还需要在相似日照条件下比较有无历史信息的模型。直接转移昨日误差的方案保留为反例。计算见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/data_audit.csv}{数据审计表}。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+训练与预测规则
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+样本量
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+四折开发 & 起点为 4 月、6 月、8 月、10 月的 1 日。各折用年初至起点前一天重新拟合一次，逐日预测至下一折之前，末折截至 11 月 29 日。 & 243 天，729 个场站日 \\
+学习型融合 & 第一折用于启动权重估计。从第二折起只用更早折的预测和真值估权。 & 182 天，546 个场站日 \\
+固定公开复核 & 使用 1 月 1 日至 11 月 29 日拟合，按原驱动预测 12 月 7、15、23、31 日。 & 4 天，12 个场站日 \\
+间隔敏感性 & 固定训练至 8 月 18 日，分别将第一个八天区间起点设在 8 月 19 日至 26 日。每种起点向后连续取 12 个八天区间。 & 每种起点 36 个场站日 \\
+\end{longtable}\endgroup
+}
+
+对各站全部 15 分钟时点等权计算 MAE，除以本站容量并换算为百分比，再对三站取算术平均。跨折汇总按预测点数计算。分场景诊断单独按场站日平均。每次预测只使用该站前七天和次日预报，一次性输出 96 个功率值。折内已经发生的实测值可作为后续样本输入，模型参数不更新。
+
+\subsection{3. 模型设计}\label{ux6a21ux578bux8bbeux8ba1}
+
+\subsubsection{3.1 消除日长和季节尺度的影响}\label{ux6d88ux9664ux65e5ux957fux548cux5b63ux8282ux5c3aux5ea6ux7684ux5f71ux54cd}
+
+对预报或历史实测辐照度曲线 \(G\)，取正值个数 \(L\) 和首个正值下标 \(j_0\)。构造经验日照包络
+
+\[
+E_j=[800+20(L-48)]\,\sin^{1.23}\!\left(\pi\,\mathrm{clip}\left(\frac{j-j_0+0.5}{L},0,1\right)\right)\mathbf{1}_{G_j>0}.
+\]
+
+\(K=\sum G_j/\sum E_j\) 表示整日相对强度，\(q_j=G_j-K E_j\) 表示日内起伏。再取 \(u_j=q_j/(E_j+50)\)，减少日出日落附近分母过小的影响。定义粗糙度 \(R=100\sum_{j=2}^{96}|u_j-u_{j-1}|/L\) 和离散度 \(V=100\sqrt{\sum u_j^2/L}\)。代码对极小分母和无日照输入另设保护。
+
+用\textbf{历史实测}曲线产生代理状态。\(R\geq5.5\) 归为波动类，其余按 \(K>0.68\) 分为强光与弱光。分类阈值、包络指数、特征尺度与平滑强度均为本次开发中的经验选择，未获取教师隐状态标签。该方法估计的是可观测分型的一阶转移规律，不能据此声称还原了数据生成 HMM。
+
+\subsubsection{3.2 由昨日状态和次日预报共同估计权重}\label{ux7531ux6628ux65e5ux72b6ux6001ux548cux6b21ux65e5ux9884ux62a5ux5171ux540cux4f30ux8ba1ux6743ux91cd}
+
+各站单独统计相邻两天状态转移次数 \(N_{s,ij}\)。三站计数合并后每格加 1 再行归一化，得到总体转移矩阵 \(B\)。以每行 20 个等效观测向总体收缩，缓解罕见转移的估计波动。
+
+\[
+A_{s,ij}=\frac{N_{s,ij}+20B_{ij}}{\sum_k N_{s,ik}+20}.
+\]
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={三站状态转移矩阵}]{../q3/results/fusion/transitions.png}
+\caption{三站状态转移矩阵}
+\end{figure}
+
+用全天\textbf{预报}构造四维特征 \(x=(K/0.10,R/0.60,V/5,(\bar T-13-1.6(L-48))/5)\)。在训练期依据同一天实测曲线的代理类别，将预报特征按类别分组并跨站共享，估计均值与协方差。协方差对角线增加 0.05。起报时只读取昨日实测类别 \(i\) 与当天预报 \(x\)，计算三类相对权重。
+
+\[
+p_j\propto A_{s,ij}\,\mathcal N(x;\mu_j,\Sigma_j).
+\]
+
+这里假设给定当日代理状态后，预报特征的条件分布可在站间共享。\(p_j\) 是工作模型给出的相对概率，未经概率校准。接口提供七天历史，选定版本只使用最近一天的状态。七日版本另作消融。
+
+\subsubsection{3.3 从相似日恢复功率曲线}\label{ux4eceux76f8ux4f3cux65e5ux6062ux590dux529fux7387ux66f2ux7ebf}
+
+每个状态内给训练日 \(d\) 赋予相似度 \(\exp(-\|x-x_d\|^2/4)\)，类内归一化后乘以 \(p_j\)。对历史实测强度 \(K_d\) 计算加权中位数和加权均值，二者等权平均得到 \(\widehat K\)。以次日预报形状补回短时起伏，得到 \(\widehat G_j=\max(0,\widehat K E_j+0.6q_j)\)。这是对相似日思想 {[}2{]} 的本地改写。
+
+按站使用训练期实测辐照度、温度与归一化功率做无截距最小二乘。推理阶段代入校正辐照度 \(g=\widehat G/1000\) 与次日预报温度 \(T\)。
+
+\[
+\widehat P=C_s\,\mathrm{clip}\left(\beta_{s1}g+\beta_{s2}g(T-25)+\beta_{s3}g^2,0,1\right).
+\]
+
+其中 \(C_s\) 为本站装机容量。保留晴天发电效率与气温及辐照度的关系是该近似的设计动机 {[}7{]}。回归系数没有被解释为真实电站的物理参数。
+
+\subsection{4. 结果与消融}\label{ux7ed3ux679cux4e0eux6d88ux878d}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={四折滚动误差对照}]{../q3/results/fusion/folds.png}
+\caption{四折滚动误差对照}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+4--5 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+6--7 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+8--9 月
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+10 月至 11 月 29 日
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+全部四折
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+公开复核
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+昨日同刻 & 5.2957 & 5.6403 & 4.0127 & 3.9838 & 4.7362 & 2.4727 \\
+原版岭回归 & 4.0872 & 3.9394 & 2.8210 & 2.8311 & 3.4221 & 1.8383 \\
+Pair 树模型组合 & 3.6521 & 3.4741 & 2.2797 & 2.3566 & 2.9430 & 1.8197 \\
+S1 历史编码 & 3.9420 & 3.7705 & 2.7138 & 2.5569 & 3.2486 & 1.8071 \\
+树模型与 GRU 等权 & 3.7552 & 3.5480 & 2.4336 & 2.4263 & 3.0433 & 1.8046 \\
+\textbf{Markov 昨日状态} & \textbf{3.2783} & \textbf{3.2607} & \textbf{2.2235} & \textbf{2.1750} & \textbf{2.7367} & \textbf{1.6331} \\
+\end{longtable}\endgroup
+}
+
+上表单位均为 nMAE 百分数。原版岭回归、树模型组合与 Markov 在三个站点的四折误差分别为 A 站 3.3444、2.7807、2.5741，B 站 3.6350、3.1786、3.0138，C 站 3.2869、2.8698、2.6220。公开复核中 Markov 在 12 个样本中有 8 个优于岭回归，但 C 站平均误差为 1.8962\%，高于岭回归的 1.6672\%。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+变体
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+仅改变的主要环节
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+四折 nMAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+结论
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physical & 直接把预报输入功率换算 & 3.2255\% & 气象校正前的参照 \\
+Bias1 & 在 Physical 上沿用昨日相对强度偏差 & 4.2377\% & 线性偏差外推失效 \\
+NoHistory & 用本站训练期类别频率替换昨日转移先验 & 2.8293\% & 隔离昨日状态的贡献 \\
+Week & 将七天各状态对应的转移行取均值 & 2.8111\% & 等权汇总降低了最近一天的影响 \\
+NoDetail & 取消预报日内起伏项 & 2.8002\% & 只恢复日强度仍有信息损失 \\
+Markov & 昨日转移先验，固定保留 60\% 日内起伏 & \textbf{2.7367\%} & 选作默认入口 \\
+Adaptive & 按类别拟合起伏增益，再按后验加权 & 2.7350\% & 优势仅约 0.0017 个百分点，保留为备选 \\
+\end{longtable}\endgroup
+}
+
+\subsection{5. 融合是否值得}\label{ux878dux5408ux662fux5426ux503cux5f97}
+
+按 \texttt{fold,\ site,\ case\_id,\ time} 一对一合并两组预测，校验两侧真值与学生包一致。三种模型两两组合，形式为 \((1-w)y_1+wy_2\)。等权取 \(w=0.5\)。固定权重按 0.05 步长在 \([0,1]\) 上最小化历史折 nMAE。动态权重按起报时可见的 \(|K_{\text{预报}}-K_{\text{昨日实测}}|\) 是否达到 0.25 分组估计。该特征只表示预报变化幅度。权重学习和比较依据见 {[}3、4、9{]} 及\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/weights.csv}{逐折权重}。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+组合 & 左侧单模型 & 等权 & 固定权重 & 分组权重 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pair 与 S1 & 2.7054\% & 2.8047\% & 2.7054\% & 2.7054\% \\
+Markov 与 Pair & 2.5551\% & 2.5728\% & 2.5494\% & 2.5493\% \\
+Markov 与 S1 & 2.5551\% & 2.6796\% & 2.5562\% & 2.5536\% \\
+\end{longtable}\endgroup
+}
+
+\textbf{融合表只比较后三折的同一批样本。} 真实功率为正的时点上，Pair 与 S1 容量归一化有符号残差的相关系数为 0.954。两模型误差常同向，三次历史估权均给 S1 零权重。Markov 与 Pair 的分组融合平均低 0.0058 个百分点，但在最后一折从 2.1750\% 升至 2.1766\%。考虑误差波动及部署依赖，保留独立 Markov。公开复核沿用 9 月底前的融合权重，未用 12 月真值估权。
+
+\textbf{不确定性}　先对同日三站损失差取平均，再以连续 7 天为块循环重采样 5,000 次，种子 42。四折 Markov 减 Pair 的均值差为 −0.2064 个百分点，95\% 分位区间 {[}−0.2916, −0.1254{]}。Markov 减 NoHistory 为 −0.0927，区间 {[}−0.1578, −0.0311{]}。后三折分组融合减 Markov 的区间 {[}−0.0154, 0.0041{]} 覆盖零。详见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/paired.csv}{配对结果及 14、28 天块长复核}。重采样不重训，区间不包含模型选择的不确定性。
+
+\subsection{6. 失败案例与使用边界}\label{ux5931ux8d25ux6848ux4f8bux4e0eux4f7fux7528ux8fb9ux754c}
+
+在预测完成后，按实测曲线计算当日代理状态，检查与昨日是否相同。\textbf{该标签仅用于事后解释}，没有传入预测器。完整分组见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/by_event.csv}{场景表}。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+两日代理状态
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+场站日数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+NoHistory
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Markov
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+加入昨日状态的误差变化
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+相同 & 503 & 2.7439\% & 2.4792\% & −0.2646 个百分点 \\
+切换 & 226 & 3.0196\% & 3.3096\% & +0.2900 个百分点 \\
+\end{longtable}\endgroup
+}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={连续两天的成功与失败案例}]{../q3/results/fusion/case.png}
+\caption{连续两天的成功与失败案例}
+\end{figure}
+
+C 站 4 月 6 日由强光转为弱光，实测相对强度为 0.275，预报为 0.473。昨日强光先验将估计推至 0.549，使功率进一步偏高。4 月 7 日弱光持续，预报强度为 0.624，模型调低至 0.446，更接近实测的 0.377。该对照选取相对 NoHistory 退步最大的一天及其次日，属于机制示例，不能替代总体统计。
+
+起报时的预报变化与真实变化存在偏差。在预报变化较大的 239 个场站日中，91 个实际仍维持同类。在预报变化较小的 490 个场站日中，78 个发生切换。按真实切换准确信息分配权重会泄漏未来信息，因此不能据此声称已经能预知状态突变。
+
+\textbf{接近盲测的间隔检查}　八种起点下，Markov 的 nMAE 为 1.9118\% 至 2.6577\%，全部低于各自的岭回归，但仅六种低于 NoHistory。八组间历史窗口有重叠，不能视为八次独立盲测。见\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/results/fusion/offsets.csv}{采样偏移结果}。
+
+\textbf{结论边界}　这些结果支持``上一日状态有平均增益''，也表明在状态切换时可能产生惯性误差。未观察到复杂融合的稳定额外收益。四折数据参与了探索与选型，公开基线和组员公开成绩在开发前已知。日照近似、状态阈值与分组界限针对课程模拟数据，尚无跨年份、真实电站或教师隐藏集证据。正式报告引用时请将\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/literature.md}{文献表}中的对应条目并入全组参考文献。
+
+\nextsheet{实验方法与证据}
+\section{条件中位数与预测误差互补}\label{ux6761ux4ef6ux4e2dux4f4dux6570ux4e0eux9884ux6d4bux8befux5deeux4e92ux8865}
+
+第 16 组 · 章涵越负责模块 · 第三题第二轮实验 · 2026 年 12 月 19 日
+
+\textbf{研究结论}　建议保留一阶状态模型 V2 作为离线候选。三个模拟站的四折滚动 nMAE 从 V1 的 \textbf{2.7367\% 降至 2.5901\%}，相对下降 \textbf{5.36\%}。在 V2 内只替换历史先验，从不看近期状态的 2.7010\% 降至 2.5901\%，这 \textbf{0.1109 个百分点} 衡量当前模型对昨日状态的利用价值。两项比较的参照不同，不能相加。
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/solution.py}{预测源码} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/README.md}{复现步骤} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/summary.csv}{逐折结果} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/literature.md}{上一轮文献调研}
+
+\subsection{1. 先确定预测时知道什么}\label{ux5148ux786eux5b9aux9884ux6d4bux65f6ux77e5ux9053ux4ec0ux4e48}
+
+预测日记为 \(d\)，日内时刻记为 \(t\)。已知同站过去七天的完整记录 \(H\)、次日全天辐照度与温度预报 \(F\)、装机容量 \(C\)。要同时给出 96 个功率值。所有点等权，包括夜间，先按站计算再取三站平均。本文主表每站样本量相同。事件分组只描述该组内的平均站日损失。
+
+\[
+L = \frac{100}{3}\sum_{s=1}^3 \frac{1}{96D_s}
+\sum_{d,t} \left|\frac{\widehat P_{sdt}-P_{sdt}}{C_s}\right|.
+\]
+
+固定输入后，绝对损失由条件中位数最小化 {[}1{]}。直观上，把预测稍微调高，低于它的真值增加损失，高于它的真值减少损失。达到中位数时，两侧概率取得平衡。因而有两个可以直接检验的问题。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  给定 \(F\)，加入昨天的观测能否改变有用的条件分布，进一步降低功率绝对误差？
+\item
+  给定较强模型的预测，第二个模型能否在前者出错时提供足够大的反向修正？
+\end{enumerate}
+
+\subsection{2. 天气的连续性发生在哪一层}\label{ux5929ux6c14ux7684ux8fdeux7eedux6027ux53d1ux751fux5728ux54eaux4e00ux5c42}
+
+\subsubsection{2.1 把季节、状态、状态内起伏拆开}\label{ux628aux5b63ux8282ux72b6ux6001ux72b6ux6001ux5185ux8d77ux4f0fux62c6ux5f00}
+
+对每日辐照曲线 \(G\)，用正辐照点数 \(L_d\) 及首个正值位置构造日照包络 \(E\)。沿用 V1 的经验形式，令 \(u\) 为白天各采样点在当日日照段内的相对位置，取各 15 分钟区间中点。
+
+\[
+E_{dt}=[800+20(L_d-48)]\sin^{1.23}(\pi u_{dt}),\qquad
+K_d=\frac{\sum_t G_{dt}}{\sum_t E_{dt}},\qquad q_{dt}=G_{dt}-K_d E_{dt}.
+\]
+
+夜间 \(E=0\)。实测与预报各自计算，分别记 \(K^O,K^F\)。该方法近似消除日长及强度的季节尺度，无法保证完全去季节性。数据没有经纬度和组件参数，\(K\) 只作相对强度，不能当成精确晴空指数 {[}2{]}。
+
+用实测曲线定义三种\textbf{可观测代理状态}。令 \(U=q/(E+50)\)，若 \(100\sum|\Delta U|/L_d\ge5.5\) 则记作波动型，否则按 \(K^O>0.68\) 分为强光或弱光。阈值沿用 V1。昨日状态用于预测，预测日状态只用于事后评价。三类不等同于学生包生成器的真实隐状态。
+
+1 月 1 日至 11 月 29 日共 333 天，每站单独计算 Pearson 自相关再对三站等权平均。下表与开发期早期把三个站日样本合并计算的数值有口径差异。分站统计能避免不同场站的平均辐照差异人为抬高相关。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+间隔
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+日总辐照
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+归一化日强度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+扣除各站各状态均值后的强度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+日强度预报偏差 \(K^O-K^F\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+实际同状态比例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+一阶转移推算
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 天 & 0.679 & 0.586 & 0.019 & 0.043 & 70.58\% & 70.58\% \\
+2 天 & 0.517 & 0.390 & −0.018 & 0.027 & 56.19\% & 56.05\% \\
+3 天 & 0.415 & 0.277 & −0.017 & 0.025 & 47.68\% & 48.31\% \\
+7 天 & 0.250 & 0.060 & −0.013 & 0.002 & 37.01\% & 38.42\% \\
+\end{longtable}\endgroup
+}
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/lag.csv}{分站滞后表} 中可核对每个滞后。若相邻两天独立且维持各站类别频率 \(\pi\)，同状态概率应为 \(\sum_j\pi_j^2\)，三站平均 \textbf{36.16\%}。用经验转移矩阵 \(A\) 推算相隔 \(h\) 天的同状态概率为 \(\sum_j\pi_j(A^h)_{jj}\)。第 7 天的实测值已接近独立基准。这里用同一段数据描述和估计转移，一阶拟合接近属预期，外推能力需另做滚动验证。
+
+还能对协方差作精确拆分。记 \(M_d\) 为该站该状态的平均 \(K^O\)，\(R_d=K_d^O-M_d\)，将 \(\operatorname{Cov}(K^O_{d-1},K^O_d)\) 展开为四项。三个站各自展开再平均，得到
+
+\[
+0.039084 \simeq
+\underbrace{0.039287}_{M,M}
++\underbrace{(-0.000367)}_{M,R\ \text{及}\ R,M}
++\underbrace{0.000164}_{R,R}.
+\]
+
+\textbf{状态平均水平的持续性解释了几乎全部样本一阶协方差。} 两个交叉项之和为负，因此不能把各项机械解释成贡献百分比。状态由实测曲线定义，分解具有描述性，不能证明因果关系或真实过程严格满足一阶马尔可夫性。预报偏差的一阶相关弱，直接把昨天的辐照预报偏差平移到今天的对照 \texttt{Bias1} 得到 4.2377\%，明显高于原始岭回归的 3.4221\%。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={天气连续性及历史消融}]{../q3/v2/results/continuity.png}
+\caption{天气连续性及历史消融}
+\end{figure}
+
+\subsubsection{2.2 有了次日天气预报，昨天还提供多少信息}\label{ux6709ux4e86ux6b21ux65e5ux5929ux6c14ux9884ux62a5ux6628ux5929ux8fd8ux63d0ux4f9bux591aux5c11ux4fe1ux606f}
+
+借鉴概率天气状态与转移建模 {[}2,3{]}，以昨天的状态作为初始证据，再用预报修正。按站统计 \(i\to j\) 次数 \(N_{sij}\)，全站汇总后每格加 1 再行归一化为 \(\bar A\)。对站内小样本转移行作平滑。
+
+\[
+A_{sij}=\frac{N_{sij}+20\bar A_{ij}}{\sum_k N_{sik}+20}.
+\]
+
+设次日预报特征为 \(x\)，各状态的高斯判别得分为 \(\ell_j(x)\)。V2 使用
+
+\[
+p_j=\frac{A_{sij}\exp(0.8\,\ell_j(x))}
+          {\sum_k A_{sik}\exp(0.8\,\ell_k(x))},\qquad
+p_{\rm switch}=1-p_i.
+\]
+
+比较任意两类的对数概率比，等于\textbf{历史转移对数比 + 0.8 倍的预报对数得分差}。预报强烈支持变化时可以压过持续性，预报含混时昨日状态影响更大。0.8 用于缓解特征重叠及高斯近似带来的过度自信。它来自开发试验。上式是加权概率模型，依赖给定代理状态后预报与过去近似独立的假设，保留先验与预报信息重复的风险。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+只改变历史先验 & 滚动 nMAE & 三分类 Brier 分数 & 判对代理状态 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+本站长期频率，保留次日预报 & 2.7010\% & 0.1846 & 88.34\% \\
+只看前天，转移两次 & 2.6763\% & 0.1712 & 88.89\% \\
+七天各自做一次转移再等权平均 & 2.6842\% & 0.1752 & 89.03\% \\
+七天按各自距离做多步转移再平均 & 2.6680\% & 0.1739 & 89.03\% \\
+\textbf{昨日状态，一阶 V2} & \textbf{2.5901\%} & \textbf{0.1438} & \textbf{91.08\%} \\
+前天与昨天联合，二阶向一阶收缩 & 2.5871\% & 0.1431 & 90.81\% \\
+\end{longtable}\endgroup
+}
+
+三分类 Brier 为 \(\operatorname{mean}_d\sum_j(p_{dj}-1\{Z_d=j\})^2\)，越低越好。加入昨日状态后，代理状态平均对数损失从 0.3890 降到 0.3036，相差约 \textbf{0.123 比特/站日}，按自然对数差除以 \(\ln 2\) 换算。这衡量两个估计器在滚动样本上的预测信息差，不等于真实条件互信息。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/scores.csv}{概率评分明细}
+
+如果状态完全可观测且严格一阶，给定昨天后，更早状态不再提供额外转移信息。本题状态有测量误差，二阶模型仍值得对照。它仅比 V2 低 0.0030 个百分点，配对区间跨零，故保留较简单的一阶版本。把七天视作七条独立证据会重复计入同一段持续天气。
+
+\subsubsection{2.3 分清实际切换和预测切换}\label{ux5206ux6e05ux5b9eux9645ux5207ux6362ux548cux9884ux6d4bux5207ux6362}
+
+按 \(p_{\rm switch}\ge0.5\) 发出预警，仅用于诊断，正式预测一直保留三类混合权重。729 个站日中实际发生 226 次代理状态切换。模型正确预警 203 次、漏报 23 次、误报 28 次，召回率 89.82\%，精确率 87.88\%。上一轮的 \(|K^F_d-K^O_{d-1}|\ge0.25\) 规则命中 148 次、误报 91 次。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/switch.csv}{预警明细}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+事后分组 & 站日 & V1 & V2 不用近期状态 & V2 & 引入昨日状态后变化 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+状态延续 & 503 & 2.4792\% & 2.6219\% & 2.4092\% & −0.2127 个百分点 \\
+状态切换 & 226 & 3.3096\% & 2.8771\% & 2.9926\% & +0.1155 个百分点 \\
+\end{longtable}\endgroup
+}
+
+切换日的 V2 比 V1 改善 0.3171 个百分点，但相比去掉历史的同构模型仍有损失。若能事先知道真实切换，直接切换模型会得到虚高成绩。改用起报时可得的概率分组，预警的 231 天中，V2 与无近期状态版本分别为 3.1292\% 和 3.1376\%，直接放弃昨日信息反而略差。预测切换概率在 90\% 以上的 158 天，平均预测 97.70\%，实际 93.67\%，仍有过度自信。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/by_risk.csv}{风险分组} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/predicted.csv}{起报分组}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={历史最有用和最有害的两天}]{../q3/v2/results/cases.png}
+\caption{历史最有用和最有害的两天}
+\end{figure}
+
+C 站 6 月 9 日，静态先验下强光概率只有 9.9\%，昨日强光让它升到 73.3\%，实测归一化强度 0.893。9 月 2 日，预报原本支持强光的概率为 62.4\%，昨日弱光使之降至 17.4\%，实际强度达到 0.924。两例按引入历史后误差变化的两个极端选取。后者说明稀有跨状态跳变仍是风险。
+
+\subsection{3. V2 如何利用次日预报}\label{v2-ux5982ux4f55ux5229ux7528ux6b21ux65e5ux9884ux62a5}
+
+\subsubsection{3.1 同样的日总量，曲线还透露什么}\label{ux540cux6837ux7684ux65e5ux603bux91cfux66f2ux7ebfux8fd8ux900fux9732ux4ec0ux4e48}
+
+受历史观测与未来天气联合建模研究 {[}4{]} 启发，V2 将日内变化和日尺度分开。V1 在各类天气内检索相似日 {[}5{]}，V2 改用各类的条件回归，避免对小类别继续切分。输入均由预测时已知的 96 点预报构造。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+预报特征
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+计算
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对应假设
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+日强度及曲率 & \(10K^F\) 与 \(20(K^F-0.6)^2\) & 同样的短时变化在中等与极端强度下意义可能不同 \\
+相对辐照起伏 & \(100\sum|\Delta U|/(0.6L_d)\) & 量化日内不平稳程度 \\
+平均气温偏移 & \((\bar T-13-1.6(L_d-48))/5\) & 近似扣除与日长相关的季节温差 \\
+温度短时波动 & 将温度向常数项和一对全天正余弦基投影，残差一阶差分的标准差为 \(w\)，输入 \(30w\) & 日周期之外的波动可能提供额外天气证据 \\
+辐照短时波动 & \(100\|\Delta q^F\|_2/\|E\|_2\) & 用包络尺度比较不同日长的短时变化 \\
+\end{longtable}\endgroup
+}
+
+一个可复核的例子是前三折 \(K^F\in(0.45,0.55]\) 时，弱光日 27 例的 \(w\) 均值为 0.1061 \ensuremath{{}^{\circ}\mathrm C}，波动型 25 例为 0.1530 \ensuremath{{}^{\circ}\mathrm C}。强光只有 2 例，不据此推断。该规律可能来自教学模拟器的噪声机制，迁移至真实气象预报前需要重新验证。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/texture.csv}{按强度与状态分组}
+
+\subsubsection{3.2 从状态概率恢复 96 点功率}\label{ux4eceux72b6ux6001ux6982ux7387ux6062ux590d-96-ux70b9ux529fux7387}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{状态内拟合。} 合并训练期三站样本，令 \(\Sigma_j\) 为该类预报特征经验协方差加 \(0.05I\)，中心为 \(\mu_j\)。高斯判别得分为 \(-\tfrac12(\log|\Sigma_j|+(x-\mu_j)^\top\Sigma_j^{-1}(x-\mu_j))\)。有确定的非线性扩展特征，故将其当作分类得分，避免解释为独立物理测量。用同一正则化矩阵估计条件日强度 \(\widehat K_j=\bar K^O_j+(x-\mu_j)^\top\Sigma_j^{-1}\operatorname{Cov}_j(x,K^O)\)。
+\item
+  \textbf{保留日内形状。} 按温度波动缩放辐照残差 \(D=0.1q^F/(w+0.02)\)，分母下限防止小波动时放大过度。每类拟合 \(b_j=\langle D,q^O\rangle/\langle D,D\rangle\)，内积遍历该类训练日和时刻。这是过原点最小二乘投影。当两条曲线都中心化时，斜率等于相关系数乘标准差之比。相关性刻画共变强弱，量纲和振幅决定实际修正量。
+\item
+  \textbf{逐时刻求中位数。} 每类中心为 \(m_{jt}=\widehat K_jE_t+b_jD_t\)。用训练期相对类别平均包络的均方根离差估计类内尺度 \(\sigma_j=\|G^O-\bar K_j^OE\|_2/\|E\|_2\)。用位置 \(m_{jt}\)、尺度 \(\max(\sigma_j E_t,1)/1.7\) 的 Logistic 分布作近似，按 \(p_j\) 混合，二分 20 步求各时刻分布函数达到 0.5 的辐照值。一般而言，混合中位数既不同于均值，也不同于取最大概率类别的中心。
+\item
+  \textbf{换算为功率。} 各站用历史实测辐照和温度拟合 \(P/C=\beta_1g+\beta_2g(T-25)+\beta_3g^2\)，其中 \(g=G/1000\)。预测时使用修正辐照及预报温度，夜间归零并限制在 \([0,C]\)。绝对损失的理论目标是\textbf{功率}条件中位数。先近似辐照中位数再换算仅是可实施近似，存在温度误差和功率残差。
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+仅修改 V2 的一个环节 & 滚动 nMAE & 相对 V2 的变化，百分点 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+移除日强度二次项 & 2.6611\% & +0.0710 \\
+从判别与日强度回归移除温度短时波动 & 2.6233\% & +0.0332 \\
+移除辐照差分范数 & 2.6184\% & +0.0283 \\
+使用混合均值 & 2.6084\% & +0.0183 \\
+用 V1 的 \(0.6q^F\) 恢复日内起伏 & 2.5972\% & +0.0071 \\
+预报得分系数从 0.8 调至 1 & 2.5924\% & +0.0023 \\
+\end{longtable}\endgroup
+}
+
+温度波动消融保留了日内形状缩放的 \(w\)。该行只检验它作为分类与回归输入的价值。各项存在相互作用，差值不能相加。中位数与均值的配对差区间为 {[}−0.0420, +0.0044{]} 个百分点，现有样本尚不足以说明中位数稳定占优。
+
+\subsection{4. 相关系数如何用于融合决策}\label{ux76f8ux5173ux7cfbux6570ux5982ux4f55ux7528ux4e8eux878dux5408ux51b3ux7b56}
+
+\subsubsection{4.1 高相关能说明什么}\label{ux9ad8ux76f8ux5173ux80fdux8bf4ux660eux4ec0ux4e48}
+
+对两个模型逐点计算容量归一化的有符号误差 \(a,b\)。在实测功率为正的 36,952 点，组内树模型组合 Pair 和 GRU 模型 S1 的 Pearson 相关系数为 \textbf{0.95386}，逐点同号率为 \textbf{85.28\%}。后者由符号直接计数得到。各站日的平均误差之间相关为 0.93474。在预报白天分别扣除各自当日白天平均误差，曲线剩余部分相关仍达 0.97178。共同误差也存在于日内形状。
+
+相关系数去掉均值并按标准差缩放，既看不到固定偏差，也看不到绝对误差量级。设 \(u\) 在 \(-0.01\) 和 \(0.01\) 间等概率取值。若 \(a=u-0.05\)、\(b=u+0.05\)，则 \(\rho=1\)，两者始终异号，平均后 MAE 从 0.05 降到 0.01。换成 \(a=u,b=2u\)，仍有 \(\rho=1\)，平均后 MAE 从 0.01 升到 0.015。相关系数本身无法推出同号率或融合收益。
+
+\subsubsection{4.2 用作业的损失函数直接算抵消量}\label{ux7528ux4f5cux4e1aux7684ux635fux5931ux51fdux6570ux76f4ux63a5ux7b97ux62b5ux6d88ux91cf}
+
+参照预测组合研究 {[}6{]}，比较等权、学习固定权重、按预警状态选择权重三种策略。设第二个模型占比为 \(w\in[0,1]\)，\(L_A=100\,\mathbb E|a|\)，其余同理。对每一点按同号、异号展开绝对值，有恒等式
+
+\[
+L(w)-L_A =
+w(L_B-L_A) -
+200\,\mathbb E\left[\mathbf{1}_{ab<0}
+\min\{(1-w)|a|,w|b|\}\right].
+\]
+
+第一项为引入第二模型承担的精度差，第二项为跨过真值带来的误差抵消。在同号位置，平均仍可能改善较差的那个模型，但相对加权损失没有额外抵消收益。下表按全部 69,984 个点计算，\(w=0.5\)，三列单位都是百分点。正的净变化表示融合更差。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+左模型 + 右模型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+正功率点相关
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+精度差成本
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+抵消量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+相对左侧净变化
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pair + S1 & 0.954 & 0.15281 & 0.05256 & +0.10025 \\
+V1 + Pair & 0.910 & 0.10318 & 0.06902 & +0.03416 \\
+V2 + V1 & 0.948 & 0.07331 & 0.03055 & +0.04276 \\
+V2 + Pair & 0.891 & 0.17649 & 0.07654 & +0.09995 \\
+V2 + S1 & 0.852 & 0.32930 & 0.12448 & +0.20481 \\
+\end{longtable}\endgroup
+}
+
+V2 与 S1 的相关更低，抵消量也更高，同时引入的精度差更大。\textbf{抵消量是否覆盖成本}才决定平均是否值得。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/correlation.csv}{误差分解原表}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={等权融合成本与抵消量}]{../q3/v2/results/fusion.png}
+\caption{等权融合成本与抵消量}
+\end{figure}
+
+\subsubsection{4.3 权重可以直接求解}\label{ux6743ux91cdux53efux4ee5ux76f4ux63a5ux6c42ux89e3}
+
+对 \(\Delta=b-a\ne0\)，有 \(|a+w\Delta|=|\Delta|\,|w-(-a/\Delta)|\)。最优凸权重等于 \(-a/\Delta\) 按 \(|\Delta|\) 加权的中位数，再截到 \([0,1]\)。预测一致的点不影响最优权重。各场站点数相等时适用以上公式。用于样本量不等且站点等权的其他数据时，须再乘相应站点评分权重。
+
+首折只用于估权。后三折分别使用更早各折的折外预测，合计 546 个评测站日。条件权重参考天气分类可信度研究 {[}7{]}，以起报时的切换概率是否达到 0.5 分组，完全不读取当天真实状态。下表按每折有效站日数加权。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方法 & 仅左侧 & 等权 & 学习单个权重 & 按预警分组估权 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pair + S1 & 2.70539\% & 2.80468\% & 2.70539\% & 2.71159\% \\
+V1 + Pair & 2.55513\% & 2.57279\% & 2.54961\% & 2.55034\% \\
+V2 + Pair & 2.41748\% & 2.49158\% & 2.41748\% & 2.41748\% \\
+V2 + S1 & 2.41748\% & 2.59722\% & 2.41748\% & 2.41779\% \\
+V2 + 不用近期状态 & 2.41748\% & 2.45483\% & 2.41748\% & 2.41512\% \\
+\end{longtable}\endgroup
+}
+
+V1 与 Pair 存在很小的互补性。V2 对两个组员模型的固定最优权重均为零。V2 与无近期状态版本按预警融合，平均仅改善 0.00236 个百分点，最后一折从 2.01265\% 升至 2.01533\%，公开样本也从 1.57656\% 升至 1.58626\%。当前不启用该规则。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/weights.csv}{每折权重和训练截止日}
+
+\subsection{5. 结果如何复核}\label{ux7ed3ux679cux5982ux4f55ux590dux6838}
+
+所有验证按日期向前推进，三个站均采用 15 分钟网格。同一窗口只在起点拟合一次，训练数据止于起点前一日。每个样本独立接收同站七天历史与次日预报。昨日实测值可以来自验证期，但预测函数不会更新已拟合参数或共享跨样本信息。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+时间范围
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+站日数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+原始岭回归
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pair
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+S1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+V1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+V2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 月至 5 月 & 183 & 4.0872\% & 3.6521\% & 3.9420\% & 3.2783\% & 3.1049\% \\
+6 月至 7 月 & 183 & 3.9394\% & 3.4741\% & 3.7705\% & 3.2607\% & 3.0350\% \\
+8 月至 9 月 & 183 & 2.8210\% & 2.2797\% & 2.7138\% & 2.2235\% & 2.1982\% \\
+10 月 1 日至 11 月 29 日 & 180 & 2.8311\% & 2.3566\% & 2.5569\% & 2.1750\% & 2.0126\% \\
+\textbf{滚动合计} & \textbf{729} & \textbf{3.4221\%} & \textbf{2.9430\%} & \textbf{3.2486\%} & \textbf{2.7367\%} & \textbf{2.5901\%} \\
+教师公开 12 月四个日期 & 12 & 1.8383\% & 1.8197\% & 1.8071\% & 1.6331\% & 1.5766\% \\
+\end{longtable}\endgroup
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{开发与复核。} 本轮用前三折的功率误差比较温度差分、曲率、历史权重和点预测形式，在运行第四折及 12 月的 V2 之前确定候选。已经接触过 V1 的全期结果，也对公开数据做过探索。前三折属于开发样本，后两组是历史复核，全部结果均不能替代教师盲测。公开 12 个站日中，V2 只有 5 个站日优于 V1。单看公开分数还会偏好删除曲率项的版本（1.4093\%），该版本四折却升至 2.6611\%。
+\item
+  \textbf{差异稳定性。} V2 在 729 个站日中有 392 个优于 V1。为处理同一天及相邻天相关，在每折内按日期对三站整体做循环分块配对重采样，重复 5,000 次，取 2.5\% 和 97.5\% 分位数。7 天块的 V2 减 V1 区间为 {[}−0.2004, −0.0952{]} 个百分点，14 天块为 {[}−0.1974, −0.0997{]}。7 天块的 V2 减静态先验为 {[}−0.1866, −0.0399{]}，V2 减二阶为 {[}−0.0100, +0.0160{]}。区间以已选模型和既有预测为条件，未校正模型筛选，也未在抽样内重训。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/intervals.csv}{区间表}
+\item
+  \textbf{接近盲测的间隔。} 另固定训练到 8 月 18 日，以 8 月 19 日为历史窗口最早起点，分别平移 0 至 7 天。每次每站 12 组互不重叠的七天加一天样本，三站合计 36 例。八组的平均 nMAE 由 V1 的 2.2915\% 降至 2.1764\%，其中七组改善，第六组从 1.9118\% 升到 1.9920\%。不同偏移之间共享数据，不能视作八个独立试验。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v2/results/offsets.csv}{间隔对照}
+\item
+  \textbf{可迁移性。} 目前最值得外部验证的假设是温度短时波动是否反映真实天气，及弱光直跳强光时预报证据应有多大权重。如果获得新年份、不同生成方式或真实场站数据，应先固定原模型复核这些子组，尤其关注罕见跳变的绝对损失。
+\end{itemize}
+
+\subsection{6. 文献来源和本次实现范围}\label{ux6587ux732eux6765ux6e90ux548cux672cux6b21ux5b9eux73b0ux8303ux56f4}
+
+本次借鉴状态概率、归一化辐照、历史与预报联合处理和预测组合研究。实际实现采用课程数据上的代理标签、收缩转移、条件回归、波动缩放、混合中位数和绝对误差分解，未复现完整 TA-GMM-HMM、深度网络或强化学习。Pair 和 S1 使用组员交付的折外预测，未重新训练其模型。部分资料依据公开摘要与方法说明，检索、代码试验和整理使用 AI 辅助。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Gneiting, T. (2011). \href{https://doi.org/10.1198/jasa.2011.r10138}{Making and Evaluating Point Forecasts}. \emph{Journal of the American Statistical Association, 106}(494), 746--762. \href{https://arxiv.org/abs/0912.0902}{公开稿}
+\item
+  Munkhammar, J., van der Meer, D., \& Widén, J. (2019). \href{https://doi.org/10.1016/j.solener.2019.04.014}{Probabilistic forecasting of high-resolution clear-sky index time-series using a Markov-chain mixture distribution model}. \emph{Solar Energy, 184}, 688--695.
+\item
+  Abdellatif, A., Mubarak, H., Ramiah, H., \& Kanesan, J. (2026). \href{https://link.springer.com/article/10.1007/s00477-026-03216-z}{A physics-informed TA-GMM-HMM framework for probabilistic weather regime clustering and photovoltaic power prediction}. \emph{Stochastic Environmental Research and Risk Assessment, 40}, 101.
+\item
+  Zhang, Yujia, Zhang, Yuzhou, Dai, Zhixiang, \& Zhang, Rita. (2026). \href{https://www.nature.com/articles/s41467-026-73817-3}{Rethinking the use of deep learning methods for photovoltaic power forecasting}. \emph{Nature Communications, 17}, 7613.
+\item
+  Alessandrini, S., Delle Monache, L., Sperati, S., \& Cervone, G. (2015). \href{https://doi.org/10.1016/j.apenergy.2015.08.011}{An analog ensemble for short-term probabilistic solar power forecast}. \emph{Applied Energy, 157}, 95--110.
+\item
+  Wang, X., Hyndman, R. J., Li, F., \& Kang, Y. (2023). \href{https://robjhyndman.com/publications/combinations/}{Forecast combinations: An over 50-year review}. \emph{International Journal of Forecasting, 39}, 1518--1547. \href{https://doi.org/10.1016/j.ijforecast.2022.11.005}{DOI}
+\item
+  Dai, H., Zhen, Z., Wang, F., Lin, Y., Xu, F., \& Duić, N. (2025). \href{https://doi.org/10.1016/j.enconman.2025.119501}{A short-term PV power forecasting method based on weather type credibility prediction and multi-model dynamic combination}. \emph{Energy Conversion and Management, 326}, 119501.
+\end{enumerate}
+
+\nextsheet{实验方法与证据}
+\section{天气冲突与预报可信度}\label{ux5929ux6c14ux51b2ux7a81ux4e0eux9884ux62a5ux53efux4fe1ux5ea6}
+
+第 16 组 · 章涵越负责模块 · 第三题 V3 研究记录 · 2026 年 12 月 20 日
+
+\textbf{结论}　建议把 V3 作为小组的自适应候选。预报与昨天意见相反时，先查看训练期相似预报对应的实际天气，再决定是否降低历史权重。在 729 个滚动站日上，V2 到 V3 的 nMAE 从 \textbf{2.5901\% 降至 2.5786\%}。226 个天气切换日降低 0.0425 个百分点，503 个延续日增加 0.0025 个百分点。收益较小，主要来自涉及波动型的切换。弱光与强光直接互跳仍有漏判，12 月公开样本略有回退。
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/solution.py}{预测源码} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/summary.csv}{完整消融表} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/README.md}{复现步骤} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/iteration_v2.md}{V2 的状态定义与功率模型}
+
+\subsection{1. 从损失函数倒推决策}\label{ux4eceux635fux5931ux51fdux6570ux5012ux63a8ux51b3ux7b56}
+
+起报时只知道同站过去七天的观测、次日的 96 点辐照度和温度预报。目标是让次日功率相对容量的逐点绝对误差尽量小。理想决策取功率的条件中位数。只要历史与预报都被正确建模，贝叶斯更新本身就会让强预报压过旧状态。此时再利用相同预报人为降低先验，可能重复使用证据。
+
+本题的模型存在三个近似。天气类别由实测曲线的强度和粗糙度划分，转移矩阵由有限样本估计，预报似然采用高斯判别近似。某些天气组合在全局模型中看似极有把握，却缺乏相似历史样本支持。因此把历史权重作为可检验的修正项，并保留完全不调整的 V2 作基准。
+
+设 \(i\) 为昨日状态，\(A_{ij}\) 为站内从 \(i\) 到 \(j\) 的平滑转移概率，\(\pi_j\) 为本站训练期类别频率的平滑估计，\(\ell_j\) 是沿用 V2 的六维预报判别得分。V3 的状态分布为
+
+\[
+p_\alpha(j)\propto \exp(0.8\ell_j)\,\pi_j
+       \left(\frac{A_{ij}}{\pi_j}\right)^\alpha,\qquad 0\le\alpha\le1.
+\]
+
+于是任意两类的对数概率比满足
+
+\[
+\log\frac{p_\alpha(j)}{p_\alpha(k)}
+=0.8(\ell_j-\ell_k)+\log\frac{\pi_j}{\pi_k}
++\alpha\log\frac{A_{ij}/\pi_j}{A_{ik}/\pi_k}.
+\]
+
+\textbf{只对``知道昨天以后多出来的证据''打折。} \(\alpha=1\) 精确恢复 V2，\(\alpha=0\) 仍保留本站长期天气频率和完整次日预报。权重为 0.3 时，昨日状态带来的对数优势保留三成。换算到概率尺度，历史若提供 9 倍相对优势，折后约为 \(9^{0.3}=1.93\) 倍。
+
+状态概率随后进入与 V2 相同的条件日强度回归、日内波动恢复、混合辐照分布中位数求解和站内功率换算。辐照分布的中位数经非线性换算后只能近似功率的中位数。固定这些环节有助于把分数差归因于历史权重。
+
+\subsection{2. 可信度与冲突程度如何计算}\label{ux53efux4fe1ux5ea6ux4e0eux51b2ux7a81ux7a0bux5ea6ux5982ux4f55ux8ba1ux7b97}
+
+\subsubsection{2.1 冲突回答``预报是否反对昨天''}\label{ux51b2ux7a81ux56deux7b54ux9884ux62a5ux662fux5426ux53cdux5bf9ux6628ux5929}
+
+先取消昨日状态的影响，计算 \(q=p_0\)，取首选状态 \(j^*=\arg\max_j q_j\)。定义冲突分数
+
+\[
+C=\mathbf{1}\{j^*\ne i\}\,(1-q_i).
+\]
+
+若首选仍是昨日状态，则 \(C=0\)。若不同，预报分配给昨日状态的概率越低，冲突越大。这里的 \(q\) 已含本站气候频率。计算冲突时不用 V2 的后验，避免先用昨天压低变化概率，再根据被压低的概率判断是否需要降低历史权重。
+
+\subsubsection{2.2 可信度回答``类似预报在这种历史条件下是否支持这个新状态''}\label{ux53efux4fe1ux5ea6ux56deux7b54ux7c7bux4f3cux9884ux62a5ux5728ux8fd9ux79cdux5386ux53f2ux6761ux4ef6ux4e0bux662fux5426ux652fux6301ux8fd9ux4e2aux65b0ux72b6ux6001}
+
+参考天气类型可信度 {[}1{]} 和相似日集合预测 {[}2,3{]}，每折只在该折训练数据中建立三站相似日库。每一行包括当天的预报特征和事后实测曲线定义的代理标签。预测时用当前预报查询三个量。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+预报量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+定义
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+相似度带宽
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+日辐照相对强度 \(K\) & 全天预报辐照和除以日照包络和 & 0.040 \\
+温度短时波动 \(w\) & 扣除常数和日周期正余弦投影后，一阶差分的标准差 & 0.008 \ensuremath{{}^{\circ}\mathrm C} \\
+辐照短时波动 \(h\) & 令 \(E\) 为日照包络，取 \(G-KE\) 的一阶差分二范数，除以 \(E\) 的二范数 & 0.0032 \\
+\end{longtable}\endgroup
+}
+
+沿用 V2 的日照包络及三类代理标签。实测曲线的相对粗糙度达到 5.5 时记作波动型，否则按实测相对强度是否大于 0.68 判为强光或弱光。文中``切换''指相邻两天代理类别不同，``直接互跳''只指弱光与强光之间切换。均无教师模拟器的真实隐状态标签。
+
+设 \(u=(K,w,h)\)，各维差异除以表中带宽后取欧氏距离 \(d_m\)。令 \(w_m\propto \exp(-d_m^2/2)\)，归一化使 \(\sum_m w_m=1\)。计算局部经验类别频率 \(l_j=\sum_m w_m\mathbf{1}(Z_m=j)\) 和有效样本量 \(n_e=1/\sum_m w_m^2\)。记库中总体类别频率为 \(f_j\)。
+
+\[
+B_j=\frac{n_e l_j/f_j+1}{n_e+1},\qquad
+s_j=\frac{A_{ij}B_j}{\sum_k A_{ik}B_k},\qquad
+R=\mathbf{1}\{\min_m d_m\le3\}\max(0,2s_{j^*}-1).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(l_j\) 自带历史类别频率，除以 \(f_j\) 可把它近似转换为相对似然，随后用本站昨日状态对应的转移概率重新加权。这里假定各站的类内预报分布大体可比，且给定当前类后预报与昨日类别近似条件独立。
+\item
+  加一个总体频率伪样本使小样本似然比向 1 收缩。若最近相似日距离大于 3，直接返回 V2。这项保护在本次 729 个站日中从未触发，只有代码边界测试。
+\item
+  当首选类别在相似日核验后仍占多数，才把其相对其他所有类别的优势 \(2s_{j^*}-1\) 用于降低历史权重。\(R\) 是条件支持分数，\textbf{不能直接当作预报正确率}。它与原判别模型共享输入，还利用了 \(A\)，两路证据存在依赖。
+\end{itemize}
+
+\subsubsection{2.3 两项如何共同作用}\label{ux4e24ux9879ux5982ux4f55ux5171ux540cux4f5cux7528}
+
+\[
+\boxed{\alpha=1-CR}
+\]
+
+只有预报反对昨天且历史相似样本支持新类别时才调整。相似日结果控制历史权重，不再把它作为独立似然乘入最终预测。该形式受先验冲突下动态借用历史信息 {[}4{]} 和变化环境中的不确定性更新 {[}5{]} 启发，是本题自行设计、需要通过实验检验的规则。乘积形式与多数门槛没有唯一最优性的理论保证。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+站日
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+实测变化
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+冲突 \(C\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+支持分数 \(R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+保留历史 \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+V2 → V3 的日 nMAE
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A 站 06-27 & 弱光转波动 & 0.870 & 0.785 & 0.318 & 6.8226\% → 5.0820\% \\
+C 站 06-09 & 强光延续 & 0.901 & 0 & 1 & 0.8371\% → 0.8371\% \\
+C 站 09-02 & 弱光转强光 & 0.658 & 0 & 1 & 11.1459\% → 11.1459\% \\
+C 站 07-10 & 弱光转波动 & 0.878 & 0.574 & 0.497 & 5.1728\% → 6.2601\% \\
+\end{longtable}\endgroup
+}
+
+最后一例中天气首选类别正确，降低历史权重却增大了功率误差。这解释了为何需要同时报告类别预警和功率损失。样例按结果事后选择。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={三种典型结果}]{../q3/v3/results/examples.png}
+\caption{三种典型结果}
+\end{figure}
+
+\subsection{3. 可信度能否提供额外信息}\label{ux53efux4fe1ux5ea6ux80fdux5426ux63d0ux4f9bux989dux5916ux4fe1ux606f}
+
+四折共有 271 个站日的预报首选与昨日不同。相似日支持新类别的 179 天中，有 154 天首选判对。支持不足的 92 天中，只有 41 天判对。两组的原始置信度分布也不同，不能只看汇总比例。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+冲突日分组 & 站日数 & 首选类别命中率 & 只据冲突降权 & V2 & V3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(R=0\) & 92 & 44.57\% & 4.3923\% & 3.8008\% & 3.8008\% \\
+\(R>0\) & 179 & 86.03\% & 2.9240\% & 2.9817\% & 2.9351\% \\
+\end{longtable}\endgroup
+}
+
+在相同的原始置信度区间 \((0.8,0.9]\) 内，\(R=0\) 组判对 10/24，\(R>0\) 组判对 11/15。其余三个粗分区间内方向一致，但部分组仅有 3 或 8 个站日。分箱只能作为诊断，判别力的证据还需结合消融实验。所有分组都在预测完成后计算。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/by_confidence.csv}{分箱结果} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/by_support.csv}{支持分组}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={可信度分组与保留的历史权重}]{../q3/v3/results/credibility.png}
+\caption{可信度分组与保留的历史权重}
+\end{figure}
+
+\subsection{4. 消融实验与选择依据}\label{ux6d88ux878dux5b9eux9a8cux4e0eux9009ux62e9ux4f9dux636e}
+
+所有方法以同一窗口、同一站日、同一 96 点功率真值比较。以下为容量归一化全天 MAE，越低越好。分组列按对应站日等权，每个站日包含夜间。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+全部 729
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+切换 226
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+延续 503
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+直接互跳 30
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V2，固定完整历史 & 2.5901\% & 2.9926\% & 2.4092\% & 2.1164\% \\
+只保留本站长期频率 & 2.7010\% & 2.8771\% & 2.6219\% & 1.7610\% \\
+统一保留 90\% 历史 & 2.5946\% & 2.9726\% & 2.4248\% & 2.0819\% \\
+只用冲突，\(1-C\) & 2.6505\% & 2.9080\% & 2.5349\% & 1.9889\% \\
+只用相似日支持，\(1-R\) & 2.5872\% & 2.9429\% & 2.4274\% & 2.1082\% \\
+用预报自身置信度替代相似日支持 & 2.6298\% & 2.9459\% & 2.4877\% & 2.0838\% \\
+用本站长期频率替代核验中的转移概率 & 2.5968\% & 2.9354\% & 2.4446\% & 2.0788\% \\
+\textbf{V3，冲突程度与条件支持} & 2.5786\% & 2.9501\% & 2.4117\% & 2.1082\% \\
+只判断有无冲突，再按支持程度调整 & 2.5763\% & 2.9423\% & 2.4119\% & 2.1082\% \\
+V3 去掉伪样本收缩 & 2.5758\% & 2.9364\% & 2.4139\% & 2.1007\% \\
+V3 的带宽缩小 25\% & 2.5799\% & 2.9527\% & 2.4124\% & 2.1041\% \\
+V3 的带宽加大 25\% & 2.5794\% & 2.9530\% & 2.4115\% & 2.1078\% \\
+V3 将切换类别的相对损失加倍 & 2.5927\% & 2.8731\% & 2.4667\% & 2.0522\% \\
+出现冲突时静态功率占 25\% & 2.5934\% & 2.9157\% & 2.4486\% & 1.9924\% \\
+极端分歧时取两种功率的中点，事后探索 & 2.6130\% & 2.9330\% & 2.4693\% & 1.9351\% \\
+\end{longtable}\endgroup
+}
+
+\textbf{关键发现。} 有冲突就降低历史权重能降低切换日误差，但延续日损失更大。改用预报自身首选概率构造 \(R=\max(0,2q_{j^*}-1)\) 仍较差。V3 利用相似日的条件支持决定在哪些样本上降权，避免了大部分不必要的调整。固定 90\% 权重接近前三折 V3 的平均权重 0.8998，表现没有超过 V2。
+
+\textbf{对连续分数的反证。} 把 \(C\) 简化为首选是否与昨日不同，滚动误差再低 0.00230 个百分点。去掉伪样本收缩得到表中最低值 2.5758\%，相对 V3 的优势约 0.00278 个百分点，7 天分块的 V3 减该版本区间为 {[}−0.00081, +0.00683{]}。因此结果支持按证据调整历史，尚不支持连续冲突强度或伪样本必然更好。保留预先选定的 V3 作主结果，完整公开较优的消融，避免根据已经看过的复核期改选方案。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={切换与延续的代价}]{../q3/v3/results/ablation.png}
+\caption{切换与延续的代价}
+\end{figure}
+
+\subsection{5. 为什么强弱光直接互跳仍难以解决}\label{ux4e3aux4ec0ux4e48ux5f3aux5f31ux5149ux76f4ux63a5ux4e92ux8df3ux4ecdux96beux4ee5ux89e3ux51b3}
+
+在 226 个切换站日中，196 个涉及波动型。V3 在这部分的平均误差从 3.1267\% 降至 3.0789\%，另 30 个直接互跳仅从 2.1164\% 降至 2.1082\%。按组内改善量乘样本数计算，涉及波动型的切换贡献了约 97\% 的切换日净收益。
+
+\textbf{同一站点的反例。} C 站 4 月 7 日和 9 月 2 日前日均为弱光。两次预报首选强光的概率分别为 63.0\% 与 62.4\%，条件支持均不到 16\%。取消历史后，4 月 7 日误差会从 1.45\% 上升到 9.49\%，9 月 2 日却能从 11.15\% 降至 0.88\%。这两次预报对当前算法而言非常相似，真值方向相反。
+
+作为事后压力测试，记录预测时可得的分歧尺度
+
+\[
+D=\frac{100}{96}\sum_t\frac{|P^{V3}_t-P^{Static}_t|}{C_{\rm MW}}.
+\]
+
+由反三角不等式可知 \(|L_{V3}-L_{Static}|\le D\)。分歧大表明误判的代价可能很高，无法说明哪条预测更正确。若极端强弱方向相反、V2 首选昨日状态且 \(R=0\)，取两条预测曲线的中点可以把相对任一预测的最大距离压到 \(D/2\)。当两候选都远离真值时，实际误差仍可超过该距离。
+
+这条 \texttt{Guard} 规则共触发 10 次，8 次实际延续，1 次转入波动型，仅 1 次强弱互跳。C 站 9 月 2 日从 11.15\% 降至 5.95\%，但四折总体升至 2.6130\%。直接互跳的改善全部来自这一天。建议保留分歧指标用于风险提示，默认预测不取中点。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/extreme_conflicts.csv}{10 个样本} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/jumps.csv}{全部直接互跳}
+
+\subsection{6. 时间验证与不确定性}\label{ux65f6ux95f4ux9a8cux8bc1ux4e0eux4e0dux786eux5b9aux6027}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+预测期 & 站日 & V2 & V3 & 变化，百分点 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4---5 月 & 183 & 3.1049\% & 3.0960\% & −0.0090 \\
+6---7 月 & 183 & 3.0350\% & 3.0260\% & −0.0090 \\
+8---9 月 & 183 & 2.1982\% & 2.1880\% & −0.0102 \\
+10 月至 11 月 29 日 & 180 & 2.0126\% & 1.9950\% & −0.0177 \\
+滚动汇总 & 729 & 2.5901\% & 2.5786\% & −0.0114 \\
+12 月公开验证 & 12 & 1.5766\% & 1.5792\% & +0.0027 \\
+\end{longtable}\endgroup
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{开发边界。} 扩展窗口只训练到该折起点前一天。前三折共 549 个站日用于探索相似度带宽、平滑强度、先验折扣、局部似然等。候选源码在本轮第四折和公开期运行前固定，摘要见 \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/selection.json}{选型记录}。V2 上一轮已检查过全年结果，后两组均为历史复核。\texttt{Guard} 在观察案例后增加，不参与选型。真实盲测尚未进行。
+\item
+  \textbf{逐日稳定性。} 100 个站日改善，79 个变差，550 个保持一致。每次删掉一个完整日期的三个场站，整体变化仍在 {[}−0.0130, −0.0092{]} 个百分点内。各站的切换日误差均下降，延续日均略升。另固定训练到 8 月 18 日，采用八种起点偏移，每次每站 12 个不重叠的七天加一天样本。V3 在七种偏移中改善，八组均值从 2.1764\% 降至 2.1606\%。各偏移共享数据。
+\item
+  \textbf{配对区间。} 每折内按日期循环分块重采样，同时保留同日三个站，重复 5,000 次，对每个子组重新计算分母。7 天块下 V3 减 V2 的 95\% 百分位区间为整体 {[}−0.02037, −0.00328{]}、切换 {[}−0.06971, −0.01699{]}、延续 {[}+0.00073, +0.00450{]} 个百分点。14 天块下整体区间为 {[}−0.01953, −0.00388{]}。区间基于已拟合的预测，未校正多次探索和选型，不能据此承诺盲测收益。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/intervals.csv}{完整区间}
+\item
+  \textbf{预警与误差。} 以 \(1-p_\alpha(i)\ge0.5\) 作为预警，V2 命中 203 次、误报 28 次，V3 命中 204 次、误报 29 次。切换 Brier 分数从 0.05536 降至 0.05422，二分类正确总数没有变化。V3 的收益主要来自概率分配和功率预测幅度的调整。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v3/results/switch.csv}{预警表}
+\item
+  \textbf{适用范围。} 三个模拟站的同一年数据无法检验预报系统版本变化及跨年迁移。相似日库共享场站，温度与辐照短时波动可能含模拟器特征。尚未验证真实场站的可靠性。
+\end{enumerate}
+
+\subsection{7. 相关研究与本组实现边界}\label{ux76f8ux5173ux7814ux7a76ux4e0eux672cux7ec4ux5b9eux73b0ux8fb9ux754c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Dai, H., Zhen, Z., Wang, F., Lin, Y., Xu, F., \& Duić, N. (2025). \href{https://doi.org/10.1016/j.enconman.2025.119501}{A short-term PV power forecasting method based on weather type credibility prediction and multi-model dynamic combination}. \emph{Energy Conversion and Management, 326}, 119501。借鉴天气类型可信度的研究问题，本题调整转移先验，未训练论文中的注意力模型或双 Q 学习器。
+\item
+  Alessandrini, S., Delle Monache, L., Sperati, S., \& Cervone, G. (2015). \href{https://doi.org/10.1016/j.apenergy.2015.08.011}{An analog ensemble for short-term probabilistic solar power forecast}. \emph{Applied Energy, 157}, 95--110。借鉴按当前预报寻找历史相似预报并查询对应实测的思路。本题用相似日核验天气类别。
+\item
+  Yang, D., Kong, Y., Liu, B., Wang, J., Sun, D., Yang, G., \& Wang, W. (2024). \href{https://doi.org/10.1016/j.seja.2023.100048}{Comparing calibrated analog and dynamical ensemble solar forecasts}. \emph{Solar Energy Advances, 4}, 100048。借鉴区分概率可靠性与实际评分的评价思路。
+\item
+  Yang, P., Zhao, Y., Nie, L., Vallejo, J., \& Yuan, Y. (2023). \href{https://doi.org/10.1111/biom.13927}{SAM: Self-adapting mixture prior to dynamically borrow information from historical data in clinical trials}. \emph{Biometrics, 79}(4), 2857--2868。\href{https://arxiv.org/abs/2305.12279}{公开稿}。跨领域借鉴历史信息与当前证据冲突时动态减少借用的原则。文中混合先验与本题对数比折扣是不同方法。
+\item
+  Nassar, M. R., Wilson, R. C., Heasly, B., \& Gold, J. I. (2010). \href{https://pubmed.ncbi.nlm.nih.gov/20844132/}{An approximately Bayesian delta-rule model explains the dynamics of belief updating in a changing environment}. \emph{Journal of Neuroscience, 30}(37), 12366--12378。借鉴变化概率与不确定性共同影响更新幅度的思想。该研究本身不提供光伏预测效果证据。
+\item
+  Liu, H., Wu, H., Jin, H., \& He, Y. (2026). \href{https://doi.org/10.1016/j.apenergy.2026.127397}{Adaptive forecasting of photovoltaic power based on dual-type models' ensemble and online error correction}. \emph{Applied Energy, 408}, 127397。其在线误差校正依赖反馈。本题禁止预测日内引入实测及跨测试样本更新，因而只在训练库和当前样本内计算权重。
+\end{enumerate}
+
+本次为定向检索，主要检索词包括 \texttt{weather\ type\ credibility\ PV}、\texttt{analog\ ensemble\ solar\ calibration}、\texttt{prior-data\ conflict\ dynamic\ borrowing} 和 \texttt{Bayesian\ change-point\ uncertainty}。资料依据出版页、公开摘要、预印本和文献索引，未作跨论文精度排名。研究记录、资料检索与代码实验使用 AI 辅助。
+
+\nextsheet{实验方法与证据}
+\section{联合预报曲线与历史演化的完整实验}\label{ux8054ux5408ux9884ux62a5ux66f2ux7ebfux4e0eux5386ux53f2ux6f14ux5316ux7684ux5b8cux6574ux5b9eux9a8c}
+
+第 16 组 · 章涵越负责模块 · V4 研究与消融 · 2026 年 12 月 20 日
+
+\textbf{主要结论}　四折滚动 nMAE 从 V3 的 \textbf{2.5786\% 降到 V4 的 2.4261\%}，相对下降 5.91\%。大部分整体收益来自联合分析次日温度和辐照曲线。七天历史在一次典型的弱光转强光事件中纠正了 V3 的严重低估，但直接互跳仅 30 例，单个事件贡献净改善的 94.8\%。目前证据支持 V4 的整体表现，尚不足以断言七天演化规律可以稳定预测强弱光互跳。
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/README.md}{复现指南} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/solution.py}{预测代码} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/summary.csv}{19 个方案逐组结果} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/iteration_v3.md}{V3 的原理与文献}
+
+\subsection{1. 先区分三种问题}\label{ux5148ux533aux5206ux4e09ux79cdux95eeux9898}
+
+从真实数据生成机制看，学生包只说明日级天气由未知参数的隐马尔可夫模型描述。课堂数据没有真实隐状态标签。本研究沿用 V3 的代理分类。按实测辐照曲线相对日照包络的粗糙程度，达到 5.5 记作波动型，其余用归一化日强度 0.68 划分弱光与强光。详细公式见 \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/iteration_v2.md}{V2 研究记录}。所有对照共用这一标签，预测日实测只参与事后评分。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{直接互跳}要求昨天和今天的实测代理标签分别是弱、强或者强、弱。共有 30 个站日，其中弱转强 16 天，强转弱 14 天。
+\item
+  \textbf{极端冲突}指起报时，去掉昨日状态影响的 V3 预报首选类别与昨日实测代理类别位于相反极端。这是可以实时判断的条件。57 个冲突站日中，实际直接互跳 28 天、转入波动型 17 天、状态延续 12 天。
+\item
+  \textbf{功率误差}是课程的优化目标。预测极端互跳的分类正确率并不直接决定 96 点功率的绝对误差。一个正确的类别仍可能对应错误的发电峰值和日内形状。
+\end{itemize}
+
+如果真实状态完全可观测、过程严格一阶且预报条件分布已知，给定昨日状态以后，更早的状态不会带来额外转移信息。这里存在的机会来自观测噪声、类别近似和预报曲线信息丢失。七天记录用于判断次日曲线在近期背景下是否异常，不把七天当成七次独立投票。连续七天弱光本身也不意味着第八天更应该转强。
+
+\subsection{2. V3 没有充分利用哪些信息}\label{v3-ux6ca1ux6709ux5145ux5206ux5229ux7528ux54eaux4e9bux4fe1ux606f}
+
+\subsubsection{2.1 两条预报曲线在同一时刻如何共同变化}\label{ux4e24ux6761ux9884ux62a5ux66f2ux7ebfux5728ux540cux4e00ux65f6ux523bux5982ux4f55ux5171ux540cux53d8ux5316}
+
+V3 使用温度和辐照的单独波动统计量。两条曲线若整体向前或向后错开，两组波动大小可以保持不变，同一时刻的关联却会消失。先用 V3 的简化日照包络 \(E\) 检验这种共变关系。将温度去掉常数和全天一次谐波，将辐照度除以 \(E\)，只比较相邻两个包络值均超过 100 W/m² 的 15 分钟增量。
+
+在开发期前三折、预报日强度 \(0.45<K^F<0.80\) 的站日中，按实际代理类别汇总相邻增量，弱光、波动型、强光时的 Pearson 相关分别为 \textbf{0.981、0.983、0.973}。强光全强度范围内为 0.894。相关性不包含预测日实测信息，分组本身仅作诊断。重复采样点存在自相关，不能把每个增量当作独立样本。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/curve_diagnostics.csv}{曲线统计}
+
+\subsubsection{2.2 联合拟合日照包络和温度变化}\label{ux8054ux5408ux62dfux5408ux65e5ux7167ux5305ux7edcux548cux6e29ux5ea6ux53d8ux5316}
+
+令 \(t=0,\ldots,95\)，\(G_t,T_t\) 为次日辐照和温度预报，\(\omega=2\pi/96\)。按天拟合
+
+\[
+S_t=\left[\max\left(0,\cos\frac{\pi(t-m)}{\ell}\right)\right]^{1.18},
+\qquad T_t\approx a+b\cos\omega t+c\sin\omega t+
+d\frac{G_t}{800S_t}.
+\]
+
+\(m\) 和 \(\ell\) 是以 15 分钟为单位的日照中心与日长。用正辐照首末位置初始化，分别约束在初值 \(\pm0.55\) 和 \(\pm1.1\) 个采样间隔内。跳过日照段两端各三个点，采用十步有界 Gauss--Newton 迭代。回归中 \(S\) 的计算先将余弦下限设为 0.01 再取幂，以免端点除零。夜间不参与回归。
+
+扣除温度周期项后得到 \(u_t=T_t-a-b\cos\omega t-c\sin\omega t\)。将其变换为相对天气指标
+
+\[
+p_t=\operatorname{clip}((u_t-0.57)/3,0.002,0.998),
+\qquad x_t=\log \frac{p_t}{1-p_t}.
+\]
+
+这一步的动机来自有界曲线在上下端的振幅压缩。若 \(p=1/(1+\exp(-x))\)，则微小变化满足 \(\Delta p\approx p(1-p)\Delta x\)。相同的内部起伏，接近上下界时看起来更小。取对数几率后，再比较日间和夜间的波动。\(x\) 只是从两条合法预报中提取的经验指标，不能直接解释成实际云量、晴空指数或教师的隐状态。
+
+\textbf{数据依赖。} 幂指数 1.18、区间起点 0.57 和宽度 3 是在开发期拟合和探索曲线范围时确定的经验近似，其余六个参数由每个样本自己的预报估计。四折平均温度拟合残差 RMSE 约为 \(2.7\times10^{-6}\) \ensuremath{{}^{\circ}\mathrm C}，说明这两路模拟预报具有近乎确定性的数值关系。这种程度的共变不宜外推至真实场站。若任一天有效拟合点少于 12、系数异常或 RMSE 达到 0.03 \ensuremath{{}^{\circ}\mathrm C}，该案例回退到 V3。
+
+\subsubsection{2.3 拆开波动型判断与强弱方向判断}\label{ux62c6ux5f00ux6ce2ux52a8ux578bux5224ux65adux4e0eux5f3aux5f31ux65b9ux5411ux5224ux65ad}
+
+从 \(x\) 提取全天均值 \(\mu\) 与相邻差分标准差 \(\sigma\)。四折中实测弱光、波动型、强光的对应 \(\sigma\) 均值为 \textbf{0.1573、0.2245、0.1439}。波动型与两个极端的差异大，两个极端彼此接近。因此将曲线分类器用于修正波动型的概率，保留 V3 判别弱光和强光相对优势的能力。
+
+按状态拟合三维正则化高斯判别器，输入为 \(\mu\)、\(50\sigma\) 及 \((\bar T-13-1.6(\ell-48))/5\)，协方差正则项 \(0.05I\)。沿用 V3 的历史先验和 0.8 倍似然得分，记波动型后验为 \(v\)。预测时 V3 和新分类器共同使用预报，两者并非独立观测。
+
+\subsection{3. 七天演化如何改变历史权重}\label{ux4e03ux5929ux6f14ux5316ux5982ux4f55ux6539ux53d8ux5386ux53f2ux6743ux91cd}
+
+用同样的联合曲线拟合计算历史七天各自的预报指标均值 \(\mu_h\)。训练期按实测代理类别 \(j\) 统计其预报指标均值 \(m_j\)，并用合并后的类内偏差估计标准差 \(s_0\)。对历史日 \(h\)，起报时已知其实测代理类别 \(z_h\)，构造历史参考水平
+
+\[
+b_h=\frac{\mu_h+m_{z_h}}{2}.
+\]
+
+第一项保留当时的实际预报轨迹，第二项用已经观测到的天气类别校正当时预报。对七日参考序列计算均值 \(\bar b\)、总体方差 \(s_b^2\)，以及六次相邻比较中代理类别改变的比例 \(\tau\)。模型比较次日全天预报与这一背景之间的距离。
+
+\[
+D=\frac{[a_i(\mu-\bar b)]_+}
+{\sqrt{s_0^2+s_b^2+0.5\tau(m_2-m_0)^2}},
+\qquad J=1-\exp(-D^2/2).
+\]
+
+昨日为弱光、波动型、强光时，方向系数 \(a_i\) 依次为 \(1,0,-1\)。有过多次切换或者周内起伏很大时，额外偏离的可信度降低。\(J\) 是有界偏离分数，未当作已校准的变化概率。
+
+令 \(I\) 表示极端冲突，\(\alpha_3\) 表示 V3 已经计算出的历史权重。V4 使用
+
+\[
+\alpha_4=\alpha_3[1-IJ(1-v)].
+\]
+
+只有预报指向相反极端且与周内轨迹存在方向一致的偏离，才进一步降低昨日影响。随后使用 V3 的对数先验折扣得到三分类概率 \(p\)。以 \(\lambda=0.8(1-Iv)\) 为混合系数，把波动型概率更新为 \((1-\lambda)p_1+\lambda v\)，剩余概率按原来的 \(p_0:p_2\) 分配。这个保护项避免强弱冲突时把原有方向判断完全改成波动型，消融中同时考察它对总体误差的代价。
+
+最后按类别回归日内曲线。令 \(E_t^*=[800+20(\ell-48)]S_t\)，夜间归零。以 \(E_t^*\) 加权求 \(x_t\) 的白天均值 \(\mu_D\)。在训练期用 \(\mu\)、\(5(\mu_D-\mu)\)、\(3(x_t-\mu_D)\) 分别表示全天水平、白天与全天差异、当下相对白天的起伏，回归实测辐照相对包络的比例。样本权重正比于 \((E_t^*)^2\)，岭正则项为 \(0.1I\)。三类回归值作为新的条件辐照中心。保留 V3 的尺度、混合分布中位数和分站功率换算。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={七天轨迹与三类结果}]{../q3/v4/results/cases.png}
+\caption{七天轨迹与三类结果}
+\end{figure}
+
+\subsection{4. 先检查整体效果，再检查直接互跳}\label{ux5148ux68c0ux67e5ux6574ux4f53ux6548ux679cux518dux68c0ux67e5ux76f4ux63a5ux4e92ux8df3}
+
+研究采用教师给出的容量归一化绝对误差。每站日取 96 个时刻的 \(100|\hat P_t-P_t|/C_t\) 平均，再对站日等权平均。下文分数为百分数，差值为百分点，越低越好。每折从 2025 年 1 月 1 日拟合至该折开始前一天。折内固定参数，每个样本只接收同站过去七天的 672 行历史与次日 96 行预报。推理不读取其他测试样本，也没有使用预测日的实测气象和功率。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+评估时段 & 站日数 & V3 & V4 & V4 改善站日数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 月至 5 月 & 183 & 3.0960 & 2.8895 & 117 \\
+6 月至 7 月 & 183 & 3.0260 & 2.8768 & 102 \\
+8 月至 9 月 & 183 & 2.1880 & 2.0345 & 105 \\
+10 月至 11 月 29 日 & 180 & 1.9950 & 1.8950 & 106 \\
+\textbf{四折合计} & \textbf{729} & \textbf{2.5786} & \textbf{2.4261} & \textbf{430} \\
+补充窗口，2 月 15 日至 3 月 31 日 & 135 & 2.0768 & 1.9785 & 73 \\
+教师公开验证，12 月 7、15、23、31 日 & 12 & 1.5792 & 1.2521 & 8 \\
+\end{longtable}\endgroup
+}
+
+教师公开验证的拟合截止日为 11 月 29 日，同一原始脚本下季节朴素法为 2.4727\%，教师岭回归为 1.8383\%。补充窗口仅用年初 45 天拟合，单列检验训练样本较少时的表现。两组均不并入四折均值。
+
+A、B、C 三站四折 nMAE 分别从 2.4683、2.8327、2.4349 降至 2.3275、2.6695、2.2814。进一步固定训练到 8 月 18 日，按八个首日偏移每八天取一次样本，每种偏移每站 12 例，使同组内七天历史加一天预测互不重叠。八组均值从 2.1606 降至 2.0260，七组改善，组间共享数据。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/offsets.csv}{按起报日偏移复核}
+
+本轮在前三折探索并\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/selection.json}{固定候选}，随后复核第四折和公开验证。前几轮研究已查看过全年数据，C0902 也是已知的开发案例。补充窗口与其他折的训练期重叠。结果属于同一年模拟数据上的开发和复核，教师盲测尚无成绩。
+
+\subsubsection{4.1 强弱光两个方向的差别}\label{ux5f3aux5f31ux5149ux4e24ux4e2aux65b9ux5411ux7684ux5deeux522b}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+实测代理状态变化 & 站日数 & V3 & V4 & 改善 / 变差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+弱光 → 强光 & 16 & 2.3182 & 1.7529 & 9 / 7 \\
+强光 → 弱光 & 14 & 1.8682 & 1.8196 & 5 / 9 \\
+\textbf{直接互跳合计} & \textbf{30} & \textbf{2.1082} & \textbf{1.7840} & \textbf{14 / 16} \\
+去掉 C0902 后的直接互跳 & 29 & 1.7966 & 1.7792 & 13 / 16 \\
+涉及波动型的切换 & 196 & 3.0789 & 2.8921 & 120 / 76 \\
+状态延续 & 503 & 2.4117 & 2.2828 & 296 / 207 \\
+\end{longtable}\endgroup
+}
+
+直接互跳的平均误差下降了 0.3242 个百分点，但 30 个站日里有 16 个变差。按站拆开，A 站 4 例从 2.0192 升至 2.2275，B 站 12 例从 1.7643 升至 1.8210，C 站 14 例从 2.4284 降至 1.6256。第四折仅有 8 例，从 1.6923 降至 1.6317，关闭七天偏离也有 1.6345。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/jumps.csv}{逐例影响} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/by_site.csv}{分站结果} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/by_fold.csv}{分折结果}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={强弱光互跳的逐例贡献与敏感性}]{../q3/v4/results/jumps.png}
+\caption{强弱光互跳的逐例贡献与敏感性}
+\end{figure}
+
+\subsubsection{4.2 先按起报时的信息筛查，再看结果}\label{ux5148ux6309ux8d77ux62a5ux65f6ux7684ux4fe1ux606fux7b5bux67e5ux518dux770bux7ed3ux679c}
+
+57 个极端冲突中，53 个实际降低了历史权重。以下按昨日类别已经连续出现的天数分组，七天都是同类时，只知道持续了至少七天。三列误差涵盖该组全部冲突，包含误报。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0968}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+连续时长
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+冲突
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+真互跳
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+转入波动型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+延续
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+仅用昨日做偏离参考
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+关闭周偏离
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+V4
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 天 & 17 & 9 & 4 & 4 & 2.7105 & 2.1809 & 2.1990 \\
+2～3 天 & 21 & 8 & 7 & 6 & 4.4892 & 3.1097 & 3.1217 \\
+4～6 天 & 12 & 7 & 4 & 1 & 2.2578 & 2.2568 & 2.2505 \\
+至少 7 天 & 7 & 4 & 2 & 1 & 4.2033 & 5.6258 & 4.3023 \\
+\end{longtable}\endgroup
+}
+
+各组真互跳比例没有随持续时间单调变化。连续两三天同一状态时，昨天可能恰好处在刚切换完的新阶段。仅与昨天比较容易过度响应，这一组关闭周偏离的结果也与 V4 接近。连续至少七天时仅有 7 次冲突，无法据此设定强制翻转阈值。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/conflict_duration.csv}{分组依据} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/conflicts.csv}{逐例记录}
+
+\subsubsection{4.3 互跳预警与功率误差分开评价}\label{ux4e92ux8df3ux9884ux8b66ux4e0eux529fux7387ux8befux5deeux5206ux5f00ux8bc4ux4ef7}
+
+当相反极端的后验概率至少为 0.5 时发出互跳预警，昨日是波动型时概率记为 0。V3 到 V4 的代理三分类准确率从 91.08\% 升至 96.57\%，互跳命中从 26 增至 28，漏报从 4 降至 2，但误报从 14 增至 16。以互跳概率和实际二元标签的均方差计算 Brier 分数，从 0.01980 升至 0.02047。没有证据表明 V4 改善了互跳概率的整体质量。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/alerts.csv}{预警指标}
+
+\subsection{5. 消融实验}\label{ux6d88ux878dux5b9eux9a8c}
+
+对照模型均复用同一组训练日期和预测样本。除明确注明的单模块方案，均从完整 V4 改动一项。关闭周偏离仍使用昨日转移先验。\texttt{NoLogit} 仅将分类器的前两维改为 \(6\bar p\) 与 \(100\,\mathrm{sd}(\Delta p)\)，保留其他分支中的变换。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+改动
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+四折 729 例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+互跳 30 例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+去 C0902 余 29 例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+公开 12 例
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V3 & 上一轮候选 & 2.5786 & 2.1082 & 1.7966 & 1.5792 \\
+V4 & 完整候选 & 2.4261 & 1.7840 & 1.7792 & 1.2521 \\
+NoWeek & 关闭周偏离，保留 V3 历史先验与两项曲线修正 & 2.4382 & 2.0856 & 1.7662 & 1.2520 \\
+NoClass & 不重分波动型概率，偏离折扣仍用 v & 2.5265 & 1.7694 & 1.7557 & 1.6075 \\
+NoRestore & 保留 V3 的类别辐照中心 & 2.4763 & 1.8002 & 1.7967 & 1.2724 \\
+HistoryOnly & 仅在 V3 上加周偏离，不用波动过滤 & 2.5695 & 1.7910 & 1.7798 & 1.5798 \\
+CurveClassOnly & 仅在 V3 上重分波动型概率 & 2.4884 & 2.1011 & 1.7874 & 1.2723 \\
+RestoreOnly & 仅在 V3 上更换类别辐照中心 & 2.5382 & 2.0952 & 1.7779 & 1.6071 \\
+OneDay & 偏离参考改为昨天 & 2.4766 & 1.7758 & 1.7943 & 1.2521 \\
+ThreeDays & 偏离参考改为近三天 & 2.4456 & 1.8158 & 1.7920 & 1.2521 \\
+ObsOnly & 历史参考值仅用实测类别的训练期均值 & 2.4259 & 1.7743 & 1.7798 & 1.2521 \\
+ForecastOnly & 历史参考值仅用当时预报，切换率仍由实测计算 & 2.4336 & 1.9679 & 1.7779 & 1.2521 \\
+Recent & 参考水平与方差按日衰减 0.75 & 2.4267 & 1.7905 & 1.7855 & 1.2521 \\
+NoTurns & 去掉切换率惩罚 & 2.4266 & 1.7931 & 1.7885 & 1.2521 \\
+NoDispersion & 去掉周内方差，保留噪声与切换率 & 2.4256 & 1.7707 & 1.7808 & 1.2521 \\
+NoProtection & 固定混合系数 0.8 & 2.4105 & 1.9198 & 1.9196 & 1.2521 \\
+NoFilter & 折扣项不乘 1−v & 2.4289 & 1.7847 & 1.7799 & 1.2521 \\
+RawK & 仅周偏离改用归一化辐照日强度 K & 2.4272 & 1.8068 & 1.7849 & 1.2521 \\
+NoLogit & 仅分类器改用变换前的比例特征并重新训练 & 2.5680 & 2.0663 & 1.7998 & 1.3164 \\
+\end{longtable}\endgroup
+}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={主要模块消融对照}]{../q3/v4/results/ablation.png}
+\caption{主要模块消融对照}
+\end{figure}
+
+\subsubsection{5.1 哪些模块值得保留}\label{ux54eaux4e9bux6a21ux5757ux503cux5f97ux4fddux7559}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{曲线贡献最大。} 从 V3 到 \texttt{NoWeek} 再到 V4，四折依次减少 0.1405、0.0120 个百分点。按这个加入顺序，前一步占总改善约 92.1\%。在完整模型上单独去掉概率修正或辐照中心回归，损失分别为 0.1004 和 0.0502 个百分点。两者存在交互，不能把单项消融损失直接相加。
+\item
+  \textbf{历史窗口的长度和是否启用偏离是两个问题。} 已经启用偏离时，七天比一天、三天整体更稳。只看互跳，一天反而略好。相较完全不启用额外偏离，七天的整体优势很小。第四折、补充窗口、公开验证中 \texttt{NoWeek} 分别为 1.8946、1.9399、1.2520，均略优于完整方案。只用历史实测类别构造背景的 \texttt{ObsOnly} 与 V4 几乎相同，七天内历史预报的独立价值还不明确。
+\item
+  \textbf{总体最优和互跳表现有取舍。} \texttt{NoProtection} 的四折均值 2.4105 最低，互跳误差升至 1.9198。它的互跳命中 26 次，误报只有 5 次，Brier 分数 0.01179。保留预先冻结的 V4 作为本轮针对直接互跳的研究候选。若目标仅为整体 nMAE，固定混合系数值得与 V4 同时复核，现有数据不能证明两者有稳定差距。
+\end{itemize}
+
+\subsubsection{5.2 配对不确定性}\label{ux914dux5bf9ux4e0dux786eux5b9aux6027}
+
+每折内按日期循环抽取连续 7 天或 14 天的块，同一天的三站共用抽样次数。每次重新计算子组分母并排除分母为零的重复，随机种子为 20261220，共 5,000 次。下表为左侧模型减右侧模型的平均差及 7 天块的 95\% 百分位区间，单位为百分点。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+对照 & 评估组 & 平均差 & 95\% 区间 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V4 − V3 & 四折全部 & −0.15250 & {[}−0.20512, −0.10067{]} \\
+V4 − V3 & 直接互跳 & −0.32417 & {[}−1.07407, +0.10235{]} \\
+V4 − V3 & 互跳去掉 C0902 & −0.01737 & {[}−0.18740, +0.14319{]} \\
+V4 − NoWeek & 四折全部 & −0.01205 & {[}−0.03839, +0.00231{]} \\
+V4 − NoWeek & 四折去掉 C0902 & +0.00088 & {[}−0.00104, +0.00309{]} \\
+V4 − NoWeek & 直接互跳 & −0.30159 & {[}−1.04852, +0.04754{]} \\
+V4 − NoProtection & 四折全部 & +0.01559 & {[}−0.00312, +0.03427{]} \\
+\end{longtable}\endgroup
+}
+
+改用 14 天块后，V4 减 V3 的整体区间为 {[}−0.20368, −0.09955{]}，直接互跳为 {[}−0.96993, +0.06567{]}。整体改善与直接互跳证据有限的判断均未改变。区间基于已经拟合的模型，没有覆盖重新选型及多次探索的影响。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/intervals.csv}{所有对照与区间}
+
+\subsection{6. 哪些情况会成功，哪些会失败}\label{ux54eaux4e9bux60c5ux51b5ux4f1aux6210ux529fux54eaux4e9bux4f1aux5931ux8d25}
+
+以下案例按结果事后选择，历史编码按由远及近排列，0 为弱光，1 为波动型，2 为强光。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{C 站 9 月 2 日，弱光转强光。} 过去七天 \texttt{0000000}，参考水平 −1.654，预报升到 +0.648，标准化分母 1.324。偏离分数 0.779，波动型概率仅 0.0002，昨日权重从 1 降到 0.221。V3、关闭周偏离、V4 误差分别为 11.1459\%、11.3475\%、1.9246\%。单日改善占 30 例 V3 减 V4 误差之和的 94.8\%。只用昨天的版本为 1.2408\%，说明该案例支持在强冲突时放松历史约束，不能单凭它证明必须用满七天。
+\item
+  \textbf{C 站 6 月 9 日，强光延续。} 历史 \texttt{1000222}，次日指标 +0.046 接近整周参考 −0.011。与昨天相比像转弱，但相对整周没有向弱光方向偏离。一天版误差 14.6018\%，七天版 1.1864\%，V3 为 0.8371\%。七天参考在此避免了一天版的大幅误调。
+\item
+  \textbf{A 站 9 月 6 日，误报转弱。} 历史 \texttt{2222222}，参考 +2.133，预报 −0.570，偏离分数 0.884，昨日权重降到 0.116。实际仍为强光。V3 误差 10.7995\%，关闭周偏离 11.3107\%，V4 进一步升至 11.5878\%。预报与历史相差很大也可能是预报本身出错。
+\item
+  \textbf{C 站 7 月 27 日，弱光延续。} 昨日权重未降低，V4 与关闭周偏离均为 15.0537\%，高于 V3 的 10.0957\%。这是 V4 在四折中的最大单日误差，问题来自曲线分支。四折第 95 百分位由 6.1922\% 降至 5.5460\%，但最差一天由 11.1459\% 升至 15.0537\%。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/days.csv}{逐日明细}
+\end{enumerate}
+
+\subsection{7. 历史顺序和输入精度的压力测试}\label{ux5386ux53f2ux987aux5e8fux548cux8f93ux5165ux7cbeux5ea6ux7684ux538bux529bux6d4bux8bd5}
+
+\subsubsection{7.1 近期背景还是演化次序}\label{ux8fd1ux671fux80ccux666fux8fd8ux662fux6f14ux5316ux6b21ux5e8f}
+
+固定昨天和次日预报，成对重排更早六天的历史预报与实测代理标签，保留七天均值和方差。当前模型只有相邻切换率会随此操作改变，因此对每个不同的切换次数各预测一次，再用对应的排列数加权平均\textbf{损失}，等价于枚举 \(6!=720\) 种排列。另用最小二乘对七日参考水平拟合直线，外推至明日替代均值，保持分母不变。
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+对照 & 四折全部 & 直接互跳 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V4 原顺序 & 2.426121 & 1.784028 \\
+前六天倒序 & 2.426101 & 1.783846 \\
+前六天全部排列的平均损失 & 2.426123 & 1.785380 \\
+七日线性外推 & 2.446131 & 1.865031 \\
+\end{longtable}\endgroup
+}
+
+这组检验仅说明当前切换率特征利用的先后次序贡献有限。它没有检验所有可能的时序编码方式。现有样本支持把七天作为衡量预报异常的参考尺度，未发现足够证据支持持续趋势外推。
+
+\subsubsection{7.2 原始预报精度是否必要}\label{ux539fux59cbux9884ux62a5ux7cbeux5ea6ux662fux5426ux5fc5ux8981}
+
+固定原精度训练出的参数，只在预测输入中同时舍入当天预报及历史七天的气象预报列，实测和评分不变。原始精度全部通过拟合检查。保留两位小数后 V3 为 2.5778\%，V4 为 2.5460\%。保留一位小数时，61.87\% 的样本回退到 V3，整体 V4 仍升到 2.7467\%，差于同精度 V3 的 2.6018\%。现有质量检查能拦截部分异常，无法完全抵御精度损失。请直接使用教师原始 CSV，避免表格软件截断小数。新预报来源应先验证联合拟合关系及输入精度。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/stress.csv}{压力测试} · \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/stress_days.csv}{逐日复核}
+
+\subsection{8. 复现与结论边界}\label{ux590dux73b0ux4e0eux7ed3ux8bbaux8fb9ux754c}
+
+\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/README.md}{运行说明}列出离线文件结构、依赖、数据路径和命令。\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/verify.log}{主环境}及\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/q3/v4/results/verify_alt.log}{另一套环境}均通过教师原始脚本、文件模式、样本隔离、失败回退、V3 对齐与逐点核验。共核验 876 个站日、84,096 个时刻及 19 种预测方案。预测器与 V3 共用基础模块，提交候选时需保留 \texttt{v3} 子目录。
+
+研究的主要可复用结论是将次日天气类别、日内功率曲线和历史先验的可信度分别检验。七天偏离有机会修正极少数严重低估，也会放大错误预报。下一批未见样本应同时比较 V4、固定混合系数和关闭周偏离三种方案，分别统计双向互跳、误报和最大单日误差。数据为三个模拟场站的单年记录，尚未验证跨年或真实场站迁移。
+
+方法背景与出处见 \href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/iteration_v3.md}{V3 参考文献}及\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/literature.md}{文献调研}。联合曲线变换、历史偏离公式及消融为本组针对课程数据的经验设计。研究与代码实验使用 AI 辅助。
+
+\nextsheet{实验方法与证据}
+\section{文献依据与方法选择}\label{ux6587ux732eux4f9dux636eux4e0eux65b9ux6cd5ux9009ux62e9}
+
+\textbf{第 16 组 · 章涵越负责模块 · 2026 年 12 月 19 日}
+
+研究范围为模拟场站单日 96 点预测。起报时可用同站七天观测和完整次日预报，验证指标为包含夜间的 nMAE。本说明按技术决策组织，引用编号与\href{https://github.com/randomproc-final/Wanxiang/blob/main/coursework/docs/zhang/fusion.md}{实验分稿}一致。
+
+\subsection{1. 先读哪些论文}\label{ux5148ux8bfbux54eaux4e9bux8bbaux6587}
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+优先级
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+资料
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对本题最有用的内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本次采用与边界
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & {[}1{]} Abdellatif 等，2026 & 以概率表示天气类型，结合太阳几何及状态转移刻画天气的连续性 & 从昨日实测曲线构造代理状态，计算三类状态概率。数据没有地理坐标，采用日长近似。未拟合论文的 TA-GMM-HMM。 \\
+2 & {[}2{]} Alessandrini 等，2015 & 在历史预报库中寻找与当前预报相似的情形，用对应观测生成预测 & 在每个代理状态内对相似日加权，再合并各类。论文讨论概率预测，本题输出点预测。 \\
+3 & {[}3{]} Wang 等，2023 & 比较等权、估计权重、时变组合及组分之间的相关性 & 将等权作为对照。估计权重只用更早折的逐点预测，保留权重为零的解。残差高度相关时检查融合是否有增益。 \\
+4 & {[}4{]} Dai 等，2025 & 天气类型本身可能判错，影响按天气选择预测模型的效果 & 用预测时可获得的辐照强度差分组估权。与事后实际切换分组分开。未采用论文的注意力网络与强化学习。 \\
+5 & {[}5{]} Zhang 等，2026 & 研究历史观测与未来天气的联合建模、通道依赖和编码器---解码器选择，也涉及 PVOD & 为 S1 的历史信息实验提供更强对照思路。S1 只编码日统计量，不能由 S1 的表现推断完整深度架构的优劣。 \\
+6 & {[}6{]} Munkhammar 等，2019 & 利用归一化辐照度和马尔可夫混合分布开展短时预测 & 提供归一化与状态转移的理论参照。原文在分钟级晴空指数上评估，不直接迁移其转移概率。 \\
+\end{longtable}\endgroup
+}
+
+\textbf{建议的阅读顺序}　先看 {[}1{]} 的状态定义与概率分配，再看 {[}2{]} 的历史相似样本构造，最后读 {[}3{]} 的权重估计与模型误差依赖。对接第二题时使用 {[}4{]} 区分``预测天气类型''和``真实天气类型''。对接时序组时使用 {[}5{]} 说明 GRU 对照的适用范围。
+
+\subsection{2. 近期方法和本题的数据规模}\label{ux8fd1ux671fux65b9ux6cd5ux548cux672cux9898ux7684ux6570ux636eux89c4ux6a21}
+
+{[}7{]} 将物理换算和学习残差结合，用状态空间模型修正未来 24 小时的预测。本题保留温度和辐照度的可解释换算，使用相似日估计日强度并恢复预报中的日内起伏。模拟数据只提供两项预报，缺少组件方向、逆变器参数及精确位置，不宜把近似日照曲线称为真实场站的太阳几何计算。
+
+{[}8{]} 将多个场站的历史功率、气象观测和次日预报组织为统一序列，研究跨站预训练。该工作使用 479 个场站。本题只有三个模拟站和一年观测，拟合功率换算时按站区分，在天气似然和相似日检索时共享跨站样本即可先检验这一思路。两篇均按 \textbf{arXiv 预印本} 对待，不能据此宣称本题复现了相关模型或达到了同等精度。
+
+{[}9{]} 介绍滚动起点的时间序列交叉验证。组内四折模型都只训练到该折前一天。融合是第二次学习，因此对融合权重再加一层时间限制。第一折提供权重训练样本，后面三折才计入学习型融合的比较。
+
+\subsection{3. 参考文献及可查原文}\label{ux53c2ux8003ux6587ux732eux53caux53efux67e5ux539fux6587}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Abdellatif, A., Mubarak, H., Ramiah, H., \& Kanesan, J. (2026). \href{https://link.springer.com/article/10.1007/s00477-026-03216-z}{A physics-informed TA-GMM-HMM framework for probabilistic weather regime clustering and photovoltaic power prediction}. \emph{Stochastic Environmental Research and Risk Assessment, 40}, 101.
+\item
+  Alessandrini, S., Delle Monache, L., Sperati, S., \& Cervone, G. (2015). \href{https://doi.org/10.1016/j.apenergy.2015.08.011}{An analog ensemble for short-term probabilistic solar power forecast}. \emph{Applied Energy, 157}, 95--110.
+\item
+  Wang, X., Hyndman, R. J., Li, F., \& Kang, Y. (2023). \href{https://robjhyndman.com/publications/combinations/}{Forecast combinations: An over 50-year review}. \emph{International Journal of Forecasting, 39}, 1518--1547. \href{https://doi.org/10.1016/j.ijforecast.2022.11.005}{DOI}
+\item
+  Dai, H., Zhen, Z., Wang, F., Lin, Y., Xu, F., \& Duić, N. (2025). \href{https://doi.org/10.1016/j.enconman.2025.119501}{A short-term PV power forecasting method based on weather type credibility prediction and multi-model dynamic combination}. \emph{Energy Conversion and Management, 326}, 119501.
+\item
+  Zhang, Yujia, Zhang, Yuzhou, Dai, Zhixiang, \& Zhang, Rita. (2026). \href{https://www.nature.com/articles/s41467-026-73817-3}{Rethinking the use of deep learning methods for photovoltaic power forecasting}. \emph{Nature Communications, 17}, 7613.
+\item
+  Munkhammar, J., van der Meer, D., \& Widén, J. (2019). \href{https://doi.org/10.1016/j.solener.2019.04.014}{Probabilistic forecasting of high-resolution clear-sky index time-series using a Markov-chain mixture distribution model}. \emph{Solar Energy, 184}, 688--695.
+\item
+  Aupke, P., Hassan, M., Ali, K., Seema, Kassler, A., \& Theocharis, A. (2026). \href{https://arxiv.org/abs/2610.14014}{Physics-Informed State Space Models for Day-Ahead Photovoltaic Power Forecasting}. arXiv:2610.14014，预印本。
+\item
+  Chen, D., Shi, X., Xu, X., Su, Z., Zhu, S., Deng, R., Zhang, D., Chen, Y., \& Yan, J. (2026). \href{https://arxiv.org/abs/2610.27763}{Foundation-Style Pretraining for Scalable and Transferable Distributed PV Forecasting}. arXiv:2610.27763，预印本。
+\item
+  Hyndman, R. J., \& Athanasopoulos, G. (2021). \href{https://otexts.com/fpp3/tscv.html}{Time series cross-validation}. \emph{Forecasting: Principles and Practice} (3rd ed., 第 5.10 节). OTexts.
+\end{enumerate}
+
+\subsection{4. 检索和使用说明}\label{ux68c0ux7d22ux548cux4f7fux7528ux8bf4ux660e}
+
+本次为定向检索。以``day ahead photovoltaic forecasting NWP''\,``weather regime Markov clear sky index''\,``analog ensemble solar power''\,``dynamic forecast combination''\,``PV forecasting past observations future weather''等英文词组检索期刊出版页、作者主页、arXiv 与教材。优先选择能解释具体实验设计且能核实题名、作者和出处的资料。对 {[}1{]}--{[}5{]} 另核对 Crossref 元数据。部分出版页只能获取摘要或选段，引用仅覆盖可查内容。未汇总跨论文排名，未使用外部场站数据或预训练权重。
+
+本说明使用 AI 辅助检索、整理与代码试验。正式报告应保留实际采用的方法出处，按课程要求及成员实际工作说明贡献。
+
 \end{document}
