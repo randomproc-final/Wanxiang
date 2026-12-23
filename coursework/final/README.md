@@ -62,5 +62,5 @@ python run.py
 ## 扩展报告和 7 分钟汇报
 
 - `report.tex` 汇集三题实验、随机过程理论、V1 至 V4 演进、全部 V4 消融和失败诊断。在本目录运行两次 `xelatex report.tex`。正文用小四宋体和 Times New Roman，论文题目用二号黑体，三级标题依次用三号、四号和小四黑体，图表题注用五号。优先使用 SimSun 和 SimHei，macOS 使用宋体-简和黑体-简。黑白图表位于 figures/。
-- `第16组_实验报告.pdf` 为编译版。`第16组_课堂汇报.pptx` 含 9 页主讲与 6 页答辩备用页，主讲共 410 秒。
+- `第16组_实验报告.pdf` 为编译版。`第16组_课堂汇报.pptx` 含 9 页主讲，三人共讲 410 秒，预留 10 秒换人。另附[逐页讲稿](第16组_逐页讲稿.md)。
 - 从仓库根目录运行 `python coursework/analysis/autocorrelation.py /path/to/train.csv coursework/analysis`，可复算训练期自相关图与数值。
